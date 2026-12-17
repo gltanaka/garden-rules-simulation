@@ -1,5 +1,7 @@
 # Existing guidelines · Section III
 
+![Inputs, outputs and dependencies of prompts/adopted-assignment](../../.pdd/cards/adopted/prompts/adopted-assignment.prompt.svg)
+
 <details>
 <summary>Inputs, outputs &amp; dependencies</summary>
 

@@ -2,6 +2,10 @@
 
 Prompt Space research comparing Palo Alto's existing community garden guidelines with the November 24, 2026 proposal. These are community garden program guidelines, not the municipal code as a whole. This is a neutral research demonstration, not legal advice or a prediction of what gardeners will do.
 
+## Prompt interface diagrams
+
+Each prompt links to its generated SVG. Browse the [adopted cards](.pdd/cards/adopted/prompts/) or [proposed cards](.pdd/cards/proposed/prompts/) on GitHub. To regenerate locally with PDD CLI 0.2.4, run `pdd draw` from the repository root. Check the result with `pdd draw --check` and commit the cards with their prompt links.
+
 ## Sources
 
 - [Existing guidelines, last revised in 2020](https://www.paloalto.gov/files/assets/public/v/2/community-services/parks-and-open-space/community-gardens/revised-garden-guidelines-feb-25-2020-final.docx.pdf). The November 24 staff report identifies this exact document as the existing guidelines and dates approval to May 12, 2021.

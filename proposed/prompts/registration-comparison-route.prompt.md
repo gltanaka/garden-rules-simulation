@@ -1,10 +1,15 @@
 # Proposed registration story route
 
-## Interface
+![Inputs, outputs and dependencies of prompts/registration-comparison-route](../../.pdd/cards/proposed/prompts/registration-comparison-route.prompt.svg)
+
+<details>
+<summary>Inputs, outputs &amp; dependencies</summary>
 
 | Operation | Takes | Returns | Errors | Calls |
 |---|---|---|---|---|
 | `main` | CLI argv with one shared scenario JSON | CLI stdout compact JSON | none | garden-hours.get_garden, plot-assignment.assess_assignment, fees.assess_fees, notices.assess_enforcement |
+
+</details>
 
 ## External ports
 

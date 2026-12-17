@@ -1,5 +1,7 @@
 # Existing guidelines · Section I
 
+![Inputs, outputs and dependencies of prompts/adopted-mission](../../.pdd/cards/adopted/prompts/adopted-mission.prompt.svg)
+
 <details>
 <summary>Inputs, outputs &amp; dependencies</summary>
 

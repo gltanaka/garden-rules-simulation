@@ -1,5 +1,7 @@
 # Existing guidelines · Section IV
 
+![Inputs, outputs and dependencies of prompts/adopted-plot](../../.pdd/cards/adopted/prompts/adopted-plot.prompt.svg)
+
 <details>
 <summary>Inputs, outputs &amp; dependencies</summary>
 

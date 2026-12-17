@@ -6,6 +6,8 @@ Evaluate the specific issue using the source section prompts. This route adds no
 - Carry the case facts and each actual downstream result.
 - Return the enforcement result and cited edge payload.
 
+![Inputs, outputs and dependencies of prompts/garden-workday-route](../../.pdd/cards/proposed/prompts/garden-workday-route.prompt.svg)
+
 <details>
 <summary>Inputs, outputs &amp; dependencies</summary>
 

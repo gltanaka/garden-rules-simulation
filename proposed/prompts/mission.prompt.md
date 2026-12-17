@@ -8,6 +8,8 @@ Keep the source intact and return traceable observations without settling other 
 - Receives one shared case with prior observations.
 - Returns only this section's cited findings and unknowns.
 
+![Inputs, outputs and dependencies of prompts/mission](../../.pdd/cards/proposed/prompts/mission.prompt.svg)
+
 <details>
 <summary>Inputs, outputs &amp; dependencies</summary>
 
