@@ -1,10 +1,15 @@
 # Run the existing guidelines · registration
 
-## Interface
+![Inputs, outputs and dependencies of prompts/run-registration](../../.pdd/cards/adopted/prompts/run-registration.prompt.svg)
+
+<details>
+<summary>Inputs, outputs &amp; dependencies</summary>
 
 | Operation | Takes | Returns | Errors | Calls |
 |---|---|---|---|---|
 | `main` | CLI argv with one JSON story | CLI stdout with compact JSON trace | none | adopted-participation.eligibility, adopted-assignment.assignment, adopted-assignment.fee, adopted-enforcement.enforce |
+
+</details>
 
 ## External ports
 

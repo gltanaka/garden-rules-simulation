@@ -1,5 +1,7 @@
 # Existing guidelines · Section V
 
+![Inputs, outputs and dependencies of prompts/adopted-etiquette](../../.pdd/cards/adopted/prompts/adopted-etiquette.prompt.svg)
+
 <details>
 <summary>Inputs, outputs &amp; dependencies</summary>
 

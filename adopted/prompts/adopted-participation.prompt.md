@@ -1,5 +1,7 @@
 # Existing guidelines · Section II
 
+![Inputs, outputs and dependencies of prompts/adopted-participation](../../.pdd/cards/adopted/prompts/adopted-participation.prompt.svg)
+
 <details>
 <summary>Inputs, outputs &amp; dependencies</summary>
 

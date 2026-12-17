@@ -1,5 +1,7 @@
 # Existing guidelines · Section VI
 
+![Inputs, outputs and dependencies of prompts/adopted-enforcement](../../.pdd/cards/adopted/prompts/adopted-enforcement.prompt.svg)
+
 <details>
 <summary>Inputs, outputs &amp; dependencies</summary>
 

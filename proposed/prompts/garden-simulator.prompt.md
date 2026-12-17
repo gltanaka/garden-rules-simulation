@@ -6,6 +6,8 @@ Runs a case through the connected sections of the public draft.
 - Pass the same facts to each relevant section.
 - Surface conflicts, not new legal rules.
 
+![Inputs, outputs and dependencies of prompts/garden-simulator](../../.pdd/cards/proposed/prompts/garden-simulator.prompt.svg)
+
 <details>
 <summary>Inputs, outputs &amp; dependencies</summary>
 

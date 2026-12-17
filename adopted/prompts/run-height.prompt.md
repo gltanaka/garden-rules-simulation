@@ -1,10 +1,15 @@
 # Run the existing guidelines · height
 
-## Interface
+![Inputs, outputs and dependencies of prompts/run-height](../../.pdd/cards/adopted/prompts/run-height.prompt.svg)
+
+<details>
+<summary>Inputs, outputs &amp; dependencies</summary>
 
 | Operation | Takes | Returns | Errors | Calls |
 |---|---|---|---|---|
 | `main` | CLI argv with one JSON story | CLI stdout with compact JSON trace | none | adopted-participation.eligibility, adopted-assignment.assignment, adopted-plot.plot, adopted-enforcement.enforce |
+
+</details>
 
 ## External ports
 

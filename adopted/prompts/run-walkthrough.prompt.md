@@ -1,10 +1,15 @@
 # Run the existing guidelines · walkthrough
 
-## Interface
+![Inputs, outputs and dependencies of prompts/run-walkthrough](../../.pdd/cards/adopted/prompts/run-walkthrough.prompt.svg)
+
+<details>
+<summary>Inputs, outputs &amp; dependencies</summary>
 
 | Operation | Takes | Returns | Errors | Calls |
 |---|---|---|---|---|
 | `main` | CLI argv with one JSON story | CLI stdout with compact JSON trace | none | adopted-mission.context, adopted-participation.eligibility, adopted-assignment.assignment, adopted-enforcement.enforce, adopted-etiquette.conduct, adopted-enforcement.hours |
+
+</details>
 
 ## External ports
 
