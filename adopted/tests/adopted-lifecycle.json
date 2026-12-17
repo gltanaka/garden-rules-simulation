@@ -1,0 +1,150 @@
+{
+  "entry_path": "adopted/prompts/run-lifecycle.prompt.md",
+  "simulation": {
+    "adopted-enforcement.workday": "fake.prompt(adopted/prompts/adopted-enforcement.prompt.md#workday, max_calls=1)",
+    "adopted-enforcement.enforce": "fake.prompt(adopted/prompts/adopted-enforcement.prompt.md#enforce, max_calls=2)",
+    "adopted-assignment.assignment": "fake.prompt(adopted/prompts/adopted-assignment.prompt.md#assignment, max_calls=1)",
+    "adopted-assignment.fee": "fake.prompt(adopted/prompts/adopted-assignment.prompt.md#fee, max_calls=1)"
+  },
+  "steps": [
+    {
+      "id": "workday-payment-day20",
+      "op": "assess",
+      "input": {
+        "case_id": "workday-payment-day20",
+        "facts": {
+          "garden": "Rinconada",
+          "garden_name": "Rinconada",
+          "plot_id": "A1",
+          "assigned": true,
+          "license_status": "active",
+          "holder_role": "primary",
+          "assignment_date": "2027-01-01",
+          "annual_work_hours": 0,
+          "physically_unable": true,
+          "special_circumstances": true,
+          "workday_fees_paid_in_full": true,
+          "workday_payment_dollars": 140,
+          "days_after_notice": 20,
+          "notice_stage": 1,
+          "notice_date": "2027-01-10",
+          "payment_date": "2027-01-30"
+        }
+      },
+      "checks": {
+        "workday-payment": [
+          ["result", "/case_id", "=", "workday-payment-day20"],
+          ["result", "/rate_usd_per_hour", "=", 35],
+          ["result", "/hours_due", "=", 4],
+          ["result", "/payment_allowed", "=", true],
+          ["result", "/payment_day", "=", 20],
+          ["result", "/payment_effect", "=", "donation_allowed"],
+          ["calls", "/resources/run-lifecycle-adopted-enforcement-workday", "=", 1],
+          ["calls", "/resources/run-lifecycle-adopted-enforcement-enforce", "=", 1]
+        ]
+      }
+    },
+    {
+      "id": "illness-grace-day21-vs-day29",
+      "op": "assess",
+      "input": {
+        "case_id": "illness-grace-day21-vs-day29",
+        "facts": {
+          "garden": "Rinconada",
+          "garden_name": "Rinconada",
+          "plot_id": "A1",
+          "assigned": true,
+          "license_status": "active",
+          "holder_role": "primary",
+          "assignment_date": "2027-01-01",
+          "illness_prevents_maintenance": true,
+          "notified_coordinator": true,
+          "notified_on": "2027-05-01",
+          "grace_start": "2027-05-01",
+          "grace_weeks_granted": 4,
+          "notice_stage": 0,
+          "coordinator_disposition": null,
+          "checkpoints": [
+            {
+              "elapsed_days": 21,
+              "as_of": "2027-05-22",
+              "maintained": false
+            },
+            {
+              "elapsed_days": 29,
+              "as_of": "2027-05-30",
+              "maintained": false
+            }
+          ]
+        }
+      },
+      "checks": {
+        "illness-grace": [
+          ["result", "/case_id", "=", "illness-grace-day21-vs-day29"],
+          ["result", "/grace_weeks", "=", 4],
+          ["result", "/day21", "=", "within_grace"],
+          ["result", "/day29", "=", "coordinator_decision"],
+          ["calls", "/resources/run-lifecycle-adopted-enforcement-enforce", "=", 2]
+        ]
+      }
+    },
+    {
+      "id": "third-notice-revocation-deposit",
+      "op": "assess",
+      "input": {
+        "case_id": "third-notice-revocation-deposit",
+        "facts": {
+          "garden": "Rinconada",
+          "garden_name": "Rinconada",
+          "plot_id": "A1",
+          "assigned": true,
+          "license_status": "revoked",
+          "holder_role": "primary",
+          "assignment_date": "2027-01-01",
+          "notice_stage": 3,
+          "maintenance_notices": [
+            {
+              "issued_on": "2027-02-02",
+              "cured_on": "2027-02-13"
+            },
+            {
+              "issued_on": "2027-04-03",
+              "cured_on": "2027-04-22"
+            },
+            {
+              "issued_on": "2027-06-04",
+              "cured_on": null
+            }
+          ],
+          "maintained_at_third_notice": false,
+          "license_revoked": true,
+          "revoked_on": "2027-06-04",
+          "deposit_facts": {
+            "deposit_paid": true,
+            "cleaned_on": "2027-06-11",
+            "fully_cleaned": true,
+            "weeded": true,
+            "all_personal_property_removed": true,
+            "all_structures_removed": true,
+            "all_fencing_removed": true,
+            "abandoned_or_neglected_determination": false
+          }
+        }
+      },
+      "checks": {
+        "third-notice": [
+          ["result", "/case_id", "=", "third-notice-revocation-deposit"],
+          ["result", "/revoked", "=", true],
+          ["result", "/reassignment", "=", "next_waitlisted"],
+          ["result", "/cure_days", "=", 30],
+          ["result", "/cleanup_days", "=", 7],
+          ["result", "/reentry_ban_years", "=", null],
+          ["result", "/deposit_rule", "=", "cleanup_conditional"],
+          ["calls", "/resources/run-lifecycle-adopted-enforcement-enforce", "=", 1],
+          ["calls", "/resources/run-lifecycle-adopted-assignment-assignment", "=", 1],
+          ["calls", "/resources/run-lifecycle-adopted-assignment-fee", "=", 1]
+        ]
+      }
+    }
+  ]
+}
