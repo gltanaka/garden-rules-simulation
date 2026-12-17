@@ -1,0 +1,52 @@
+{
+  "entry_path": "prompts/garden-simulator.prompt.md",
+  "simulation": {
+    "plot-responsibility.assess_plot": "port.prompt(prompts/plot-responsibility.prompt.md#assess_plot, max_calls=1)",
+    "notices.assess_enforcement": "port.prompt(prompts/notices.prompt.md#assess_enforcement, max_calls=1)"
+  },
+  "steps": [
+    {
+      "id": "named-list-sodium-nitrate",
+      "op": "main",
+      "input": {
+        "argv": [
+          "{\"case_id\":\"named-list-sodium-nitrate\",\"route\":\"fertilizer\",\"facts\":{\"synthetic_assignment\":{\"garden_name\":\"Rinconada\",\"plot_id\":\"example-1\",\"license_status\":\"active\",\"holder_role\":\"primary gardener\"},\"fertilizer_identity\":\"sodium nitrate\",\"used_on_plot\":true,\"other_violations\":false,\"termination_issued\":false}}"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "fertilizer_list_to_notices"
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "VI.E"
+          ],
+          [
+            "calls",
+            "/internal/plot-responsibility",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/notices",
+            "=",
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

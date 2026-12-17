@@ -1,0 +1,59 @@
+{
+  "entry_path": "prompts/garden-workday-route.prompt.md",
+  "simulation": {
+    "garden-hours.get_garden": "fake.prompt(prompts/garden-hours.prompt.md#get_garden, max_calls=1)",
+    "gardener-expectations.assess_expectations": "fake.prompt(prompts/gardener-expectations.prompt.md#assess_expectations, max_calls=1)",
+    "notices.assess_enforcement": "fake.prompt(prompts/notices.prompt.md#assess_enforcement, max_calls=1)"
+  },
+  "steps": [
+    {
+      "id": "paid-day-20",
+      "op": "main",
+      "input": {
+        "argv": [
+          "{\"case_id\":\"paid-day-20\",\"facts\":{\"question\":\"work-hours consequence\",\"assigned\":true,\"annual_work_hours\":0,\"special_circumstances\":true,\"physically_unable\":true,\"days_after_notice\":20,\"workday_fees_paid_in_full\":true,\"garden_name\":\"Rinconada\",\"notice_stage\":1},\"route\":\"workday\"}"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "review"
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "workday_to_notices"
+          ],
+          [
+            "calls",
+            "/internal/garden-hours",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/gardener-expectations",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/notices",
+            "=",
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "entry_path": "prompts/run-walkthrough.prompt.md",
+  "simulation": {
+    "adopted-mission.context": "fake.prompt(prompts/adopted-mission.prompt.md#context, max_calls=1)",
+    "adopted-participation.eligibility": "fake.prompt(prompts/adopted-participation.prompt.md#eligibility, max_calls=1)",
+    "adopted-assignment.assignment": "fake.prompt(prompts/adopted-assignment.prompt.md#assignment, max_calls=1)",
+    "adopted-enforcement.enforce": "fake.prompt(prompts/adopted-enforcement.prompt.md#enforce, max_calls=1)",
+    "adopted-etiquette.conduct": "fake.prompt(prompts/adopted-etiquette.prompt.md#conduct, max_calls=1)",
+    "adopted-enforcement.hours": "fake.prompt(prompts/adopted-enforcement.prompt.md#hours, max_calls=1)"
+  },
+  "steps": [
+    {
+      "id": "garden-dispute",
+      "op": "main",
+      "input": {
+        "argv": [
+          "{\"case_id\":\"garden-dispute\",\"facts\":{\"garden\":\"Rinconada\",\"plot_id\":\"A1\",\"age_years\":35,\"residency_proof\":true,\"city\":\"Palo Alto\",\"assigned\":true,\"license_status\":\"active\",\"new_structure\":true,\"prior_written_coordinator_approval\":true,\"shades_neighbor\":false,\"outside_plot\":false,\"unsafe\":false,\"material\":\"wood\",\"height_feet\":6,\"incident\":\"Two gardeners disagree about an issue; they tried to resolve it together without success.\"}}"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "liaison"
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "Rinconada"
+          ],
+          [
+            "calls",
+            "/internal/adopted-mission",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-participation",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-assignment",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-enforcement",
+            "=",
+            2
+          ],
+          [
+            "calls",
+            "/internal/adopted-etiquette",
+            "=",
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

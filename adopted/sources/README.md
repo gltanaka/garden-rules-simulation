@@ -1,0 +1,3 @@
+# Existing baseline source provenance
+
+6-page [City PDF](https://www.paloalto.gov/files/assets/public/v/2/community-services/parks-and-open-space/community-gardens/revised-garden-guidelines-feb-25-2020-final.docx.pdf), approved May 12, 2021 per staff report and signature information. The saved text is the complete 219-line web index extraction of the PDF, not PDF bytes and not a claim of visual-layout equivalence. Section prompts use its section prose unchanged, except taking out the recurring DocuSign banner. The indexed file preserves all observed lines, including front and back matter. PDF round-trip comparison remains pending. The published November 24 proposal is a separate version.

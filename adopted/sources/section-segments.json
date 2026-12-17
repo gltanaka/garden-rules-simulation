@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "adopted-mission",
+    "section": "I",
+    "start_zero_based": 16,
+    "end_exclusive": 19
+  },
+  {
+    "slug": "adopted-participation",
+    "section": "II",
+    "start_zero_based": 19,
+    "end_exclusive": 23
+  },
+  {
+    "slug": "adopted-assignment",
+    "section": "III",
+    "start_zero_based": 23,
+    "end_exclusive": 66
+  },
+  {
+    "slug": "adopted-plot",
+    "section": "IV",
+    "start_zero_based": 66,
+    "end_exclusive": 144
+  },
+  {
+    "slug": "adopted-etiquette",
+    "section": "V",
+    "start_zero_based": 144,
+    "end_exclusive": 157
+  },
+  {
+    "slug": "adopted-enforcement",
+    "section": "VI",
+    "start_zero_based": 157,
+    "end_exclusive": 214
+  }
+]

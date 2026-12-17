@@ -1,0 +1,121 @@
+{
+  "entry_path": "prompts/run-registration.prompt.md",
+  "simulation": {
+    "adopted-participation.eligibility": "fake.prompt(prompts/adopted-participation.prompt.md#eligibility, max_calls=1)",
+    "adopted-assignment.assignment": "fake.prompt(prompts/adopted-assignment.prompt.md#assignment, max_calls=1)",
+    "adopted-assignment.fee": "fake.prompt(prompts/adopted-assignment.prompt.md#fee, max_calls=1)",
+    "adopted-enforcement.enforce": "fake.prompt(prompts/adopted-enforcement.prompt.md#enforce, max_calls=1)"
+  },
+  "steps": [
+    {
+      "id": "day-60-unpaid",
+      "op": "main",
+      "input": {
+        "argv": [
+          "{\"case_id\":\"day-60-unpaid\",\"facts\":{\"garden\":\"Rinconada\",\"plot_id\":\"A1\",\"age_years\":35,\"residency_proof\":true,\"city\":\"Palo Alto\",\"assigned\":true,\"license_status\":\"active\",\"new_structure\":true,\"prior_written_coordinator_approval\":true,\"shades_neighbor\":false,\"outside_plot\":false,\"unsafe\":false,\"material\":\"wood\",\"height_feet\":6,\"due_date\":\"2027-01-01\",\"as_of\":\"2027-03-02\",\"received_on\":null,\"garden_name\":\"Rinconada\",\"question\":\"annual registration consequence\",\"notice_stage\":\"unknown\"},\"route\":\"registration\"}"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "fee_to_enforcement"
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "review"
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "25"
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "VI.B"
+          ],
+          [
+            "calls",
+            "/internal/adopted-participation",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-assignment",
+            "=",
+            2
+          ],
+          [
+            "calls",
+            "/internal/adopted-enforcement",
+            "=",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "day-31-unpaid",
+      "op": "main",
+      "input": {
+        "argv": [
+          "{\"case_id\":\"day-31-unpaid\",\"facts\":{\"garden\":\"Rinconada\",\"plot_id\":\"A1\",\"age_years\":35,\"residency_proof\":true,\"city\":\"Palo Alto\",\"assigned\":true,\"license_status\":\"active\",\"new_structure\":true,\"prior_written_coordinator_approval\":true,\"shades_neighbor\":false,\"outside_plot\":false,\"unsafe\":false,\"material\":\"wood\",\"height_feet\":6,\"due_date\":\"2027-01-01\",\"as_of\":\"2027-02-01\",\"received_on\":null,\"garden_name\":\"Rinconada\",\"question\":\"annual registration consequence\",\"notice_stage\":\"unknown\"},\"route\":\"registration\"}"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "fee_to_enforcement"
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "25"
+          ],
+          [
+            "calls",
+            "/internal/adopted-participation",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-assignment",
+            "=",
+            2
+          ],
+          [
+            "calls",
+            "/internal/adopted-enforcement",
+            "=",
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

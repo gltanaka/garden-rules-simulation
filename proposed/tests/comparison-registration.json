@@ -1,0 +1,109 @@
+{
+  "entry_path": "prompts/registration-comparison-route.prompt.md",
+  "simulation": {
+    "garden-hours.get_garden": "fake.prompt(prompts/garden-hours.prompt.md#get_garden, max_calls=1)",
+    "plot-assignment.assess_assignment": "fake.prompt(prompts/plot-assignment.prompt.md#assess_assignment, max_calls=1)",
+    "fees.assess_fees": "fake.prompt(prompts/fees.prompt.md#assess_fees, max_calls=1)",
+    "notices.assess_enforcement": "fake.prompt(prompts/notices.prompt.md#assess_enforcement, max_calls=1)"
+  },
+  "steps": [
+    {
+      "id": "day-60-unpaid",
+      "op": "main",
+      "input": {
+        "argv": [
+          "{\"case_id\":\"day-60-unpaid\",\"facts\":{\"garden\":\"Rinconada\",\"plot_id\":\"A1\",\"age_years\":35,\"residency_proof\":true,\"city\":\"Palo Alto\",\"assigned\":true,\"license_status\":\"active\",\"new_structure\":true,\"prior_written_coordinator_approval\":true,\"shades_neighbor\":false,\"outside_plot\":false,\"unsafe\":false,\"material\":\"wood\",\"height_feet\":6,\"due_date\":\"2027-01-01\",\"as_of\":\"2027-03-02\",\"received_on\":null,\"garden_name\":\"Rinconada\",\"question\":\"annual registration consequence\",\"notice_stage\":\"unknown\"},\"route\":\"registration\"}"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "registration_to_notices"
+          ],
+          [
+            "calls",
+            "/internal/garden-hours",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/plot-assignment",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/fees",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/notices",
+            "=",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "day-31-unpaid",
+      "op": "main",
+      "input": {
+        "argv": [
+          "{\"case_id\":\"day-31-unpaid\",\"facts\":{\"garden\":\"Rinconada\",\"plot_id\":\"A1\",\"age_years\":35,\"residency_proof\":true,\"city\":\"Palo Alto\",\"assigned\":true,\"license_status\":\"active\",\"new_structure\":true,\"prior_written_coordinator_approval\":true,\"shades_neighbor\":false,\"outside_plot\":false,\"unsafe\":false,\"material\":\"wood\",\"height_feet\":6,\"due_date\":\"2027-01-01\",\"as_of\":\"2027-02-01\",\"received_on\":null,\"garden_name\":\"Rinconada\",\"question\":\"annual registration consequence\",\"notice_stage\":\"unknown\"},\"route\":\"registration\"}"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "registration_to_notices"
+          ],
+          [
+            "calls",
+            "/internal/garden-hours",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/plot-assignment",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/fees",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/notices",
+            "=",
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

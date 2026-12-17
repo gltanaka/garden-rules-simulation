@@ -1,0 +1,231 @@
+{
+  "entry_path": "prompts/run-height.prompt.md",
+  "simulation": {
+    "adopted-participation.eligibility": "fake.prompt(prompts/adopted-participation.prompt.md#eligibility, max_calls=1)",
+    "adopted-assignment.assignment": "fake.prompt(prompts/adopted-assignment.prompt.md#assignment, max_calls=1)",
+    "adopted-plot.plot": "fake.prompt(prompts/adopted-plot.prompt.md#plot, max_calls=1)",
+    "adopted-enforcement.enforce": "fake.prompt(prompts/adopted-enforcement.prompt.md#enforce, max_calls=1)"
+  },
+  "steps": [
+    {
+      "id": "six-foot-wood-preapproved",
+      "op": "main",
+      "input": {
+        "argv": [
+          "{\"case_id\":\"six-foot-wood-preapproved\",\"facts\":{\"garden\":\"Rinconada\",\"plot_id\":\"A1\",\"age_years\":35,\"residency_proof\":true,\"city\":\"Palo Alto\",\"assigned\":true,\"license_status\":\"active\",\"new_structure\":true,\"prior_written_coordinator_approval\":true,\"shades_neighbor\":false,\"outside_plot\":false,\"unsafe\":false,\"material\":\"wood\",\"height_feet\":6,\"garden_name\":\"Rinconada\",\"question\":\"height consequence\",\"notice_stage\":\"unknown\"},\"route\":\"height\"}"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "plot_to_enforcement"
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "complies"
+          ],
+          [
+            "calls",
+            "/internal/adopted-participation",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-assignment",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-plot",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-enforcement",
+            "=",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "eight-foot-wood-preapproved",
+      "op": "main",
+      "input": {
+        "argv": [
+          "{\"case_id\":\"eight-foot-wood-preapproved\",\"facts\":{\"garden\":\"Rinconada\",\"plot_id\":\"A1\",\"age_years\":35,\"residency_proof\":true,\"city\":\"Palo Alto\",\"assigned\":true,\"license_status\":\"active\",\"new_structure\":true,\"prior_written_coordinator_approval\":true,\"shades_neighbor\":false,\"outside_plot\":false,\"unsafe\":false,\"material\":\"wood\",\"height_feet\":8,\"garden_name\":\"Rinconada\",\"question\":\"height consequence\",\"notice_stage\":\"unknown\"},\"route\":\"height\"}"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "plot_to_enforcement"
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "noncompliant"
+          ],
+          [
+            "calls",
+            "/internal/adopted-participation",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-assignment",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-plot",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-enforcement",
+            "=",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "four-foot-wood-preapproved",
+      "op": "main",
+      "input": {
+        "argv": [
+          "{\"case_id\":\"four-foot-wood-preapproved\",\"facts\":{\"garden\":\"Rinconada\",\"plot_id\":\"A1\",\"age_years\":35,\"residency_proof\":true,\"city\":\"Palo Alto\",\"assigned\":true,\"license_status\":\"active\",\"new_structure\":true,\"prior_written_coordinator_approval\":true,\"shades_neighbor\":false,\"outside_plot\":false,\"unsafe\":false,\"material\":\"wood\",\"height_feet\":4,\"garden_name\":\"Rinconada\",\"question\":\"height consequence\",\"notice_stage\":\"unknown\"},\"route\":\"height\"}"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "plot_to_enforcement"
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "complies"
+          ],
+          [
+            "calls",
+            "/internal/adopted-participation",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-assignment",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-plot",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-enforcement",
+            "=",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "six-foot-pvc-new",
+      "op": "main",
+      "input": {
+        "argv": [
+          "{\"case_id\":\"six-foot-pvc-new\",\"facts\":{\"garden\":\"Rinconada\",\"plot_id\":\"A1\",\"age_years\":35,\"residency_proof\":true,\"city\":\"Palo Alto\",\"assigned\":true,\"license_status\":\"active\",\"new_structure\":true,\"prior_written_coordinator_approval\":true,\"shades_neighbor\":false,\"outside_plot\":false,\"unsafe\":false,\"material\":\"PVC\",\"height_feet\":6,\"color\":\"green\",\"garden_name\":\"Rinconada\",\"question\":\"height consequence\",\"notice_stage\":\"unknown\"},\"route\":\"height\"}"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "plot_to_enforcement"
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "noncompliant"
+          ],
+          [
+            "calls",
+            "/internal/adopted-participation",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-assignment",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-plot",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/adopted-enforcement",
+            "=",
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

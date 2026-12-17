@@ -1,0 +1,66 @@
+{
+  "entry_path": "prompts/garden-height-route.prompt.md",
+  "simulation": {
+    "garden-hours.get_garden": "fake.prompt(prompts/garden-hours.prompt.md#get_garden, max_calls=1)",
+    "plot-assignment.assess_assignment": "fake.prompt(prompts/plot-assignment.prompt.md#assess_assignment, max_calls=1)",
+    "plot-responsibility.assess_plot": "fake.prompt(prompts/plot-responsibility.prompt.md#assess_plot, max_calls=1)",
+    "notices.assess_enforcement": "fake.prompt(prompts/notices.prompt.md#assess_enforcement, max_calls=1)"
+  },
+  "steps": [
+    {
+      "id": "wood-six-approved",
+      "op": "main",
+      "input": {
+        "argv": [
+          "{\"case_id\":\"wood-six-approved\",\"facts\":{\"question\":\"height consequence\",\"assigned\":true,\"height_feet\":6,\"material\":\"wood\",\"prior_written_coordinator_approval\":true,\"unsafe\":false,\"outside_plot\":false,\"shades_neighbor\":false,\"garden_name\":\"Rinconada\",\"notice_stage\":\"unknown\"},\"route\":\"height\"}"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "review"
+          ],
+          [
+            "result",
+            "/stdout",
+            "contains",
+            "plot_to_notices"
+          ],
+          [
+            "calls",
+            "/internal/garden-hours",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/plot-assignment",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/plot-responsibility",
+            "=",
+            1
+          ],
+          [
+            "calls",
+            "/internal/notices",
+            "=",
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}
