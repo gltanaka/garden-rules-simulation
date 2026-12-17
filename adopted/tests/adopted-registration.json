@@ -1,10 +1,10 @@
 {
-  "entry_path": "prompts/run-registration.prompt.md",
+  "entry_path": "adopted/prompts/run-registration.prompt.md",
   "simulation": {
-    "adopted-participation.eligibility": "fake.prompt(prompts/adopted-participation.prompt.md#eligibility, max_calls=1)",
-    "adopted-assignment.assignment": "fake.prompt(prompts/adopted-assignment.prompt.md#assignment, max_calls=1)",
-    "adopted-assignment.fee": "fake.prompt(prompts/adopted-assignment.prompt.md#fee, max_calls=1)",
-    "adopted-enforcement.enforce": "fake.prompt(prompts/adopted-enforcement.prompt.md#enforce, max_calls=1)"
+    "adopted-participation.eligibility": "fake.prompt(adopted/prompts/adopted-participation.prompt.md#eligibility, max_calls=1)",
+    "adopted-assignment.assignment": "fake.prompt(adopted/prompts/adopted-assignment.prompt.md#assignment, max_calls=1)",
+    "adopted-assignment.fee": "fake.prompt(adopted/prompts/adopted-assignment.prompt.md#fee, max_calls=1)",
+    "adopted-enforcement.enforce": "fake.prompt(adopted/prompts/adopted-enforcement.prompt.md#enforce, max_calls=1)"
   },
   "steps": [
     {
@@ -55,9 +55,15 @@
           ],
           [
             "calls",
-            "/internal/adopted-assignment",
+            "/resources/run-registration-adopted-assignment-assignment",
             "=",
-            2
+            1
+          ],
+          [
+            "calls",
+            "/resources/run-registration-adopted-assignment-fee",
+            "=",
+            1
           ],
           [
             "calls",
@@ -104,9 +110,15 @@
           ],
           [
             "calls",
-            "/internal/adopted-assignment",
+            "/resources/run-registration-adopted-assignment-assignment",
             "=",
-            2
+            1
+          ],
+          [
+            "calls",
+            "/resources/run-registration-adopted-assignment-fee",
+            "=",
+            1
           ],
           [
             "calls",

@@ -1,10 +1,10 @@
 {
-  "entry_path": "prompts/run-height.prompt.md",
+  "entry_path": "adopted/prompts/run-height.prompt.md",
   "simulation": {
-    "adopted-participation.eligibility": "fake.prompt(prompts/adopted-participation.prompt.md#eligibility, max_calls=1)",
-    "adopted-assignment.assignment": "fake.prompt(prompts/adopted-assignment.prompt.md#assignment, max_calls=1)",
-    "adopted-plot.plot": "fake.prompt(prompts/adopted-plot.prompt.md#plot, max_calls=1)",
-    "adopted-enforcement.enforce": "fake.prompt(prompts/adopted-enforcement.prompt.md#enforce, max_calls=1)"
+    "adopted-participation.eligibility": "fake.prompt(adopted/prompts/adopted-participation.prompt.md#eligibility, max_calls=1)",
+    "adopted-assignment.assignment": "fake.prompt(adopted/prompts/adopted-assignment.prompt.md#assignment, max_calls=1)",
+    "adopted-plot.plot": "fake.prompt(adopted/prompts/adopted-plot.prompt.md#plot, max_calls=1)",
+    "adopted-enforcement.enforce": "fake.prompt(adopted/prompts/adopted-enforcement.prompt.md#enforce, max_calls=1)"
   },
   "steps": [
     {

@@ -12,7 +12,11 @@ Each prompt links to its generated SVG. Browse the [adopted cards](.pdd/cards/ad
 - [November 24 proposed guidelines](https://cityofpaloalto.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ce1b6b4c-04da-4944-bbd6-8081c08cadcf)
 - [November 24 staff report](https://cityofpaloalto.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=28dae5c5-0aea-43cc-acd3-1fe904e21bba)
 
-## Verified in Prompt Space (PDD 0.2.4)
+## Hosted comparison (PDD 0.2.4)
+
+The December 17, 2026 hosted runs passed seven of eight test-backed Stories and 105 of 107 checks. Adopted height had two output mismatches. The [comparison report](comparison/results.md) covers all six matched cases, the adopted walkthrough, and the additional proposal tests. It includes receipts and check counts for completed attempts.
+
+## Earlier proposal-only runs
 
 - [Payment and enforcement](https://runtime.promptdriven.ai/r/bd1cd8f1-038e-4af2-9abd-b629cbd00c15): 6 checks passed, with observed calls to the relevant proposal sections.
 - [Height, approval, and enforcement](https://runtime.promptdriven.ai/r/a713f023-e19e-4b40-a2fc-f93813666fb4): 7 checks passed, with observed calls to the relevant proposal sections.
@@ -20,6 +24,4 @@ Each prompt links to its generated SVG. Browse the [adopted cards](.pdd/cards/ad
 
 Passing checks verify the scenario and call trace, not the correctness of the guideline as law or full coverage of the proposal. In the proposal, a timely workday payment may trigger plot loss under a literal reading, and written approval does not clearly resolve the five-foot limit for a taller wooden trellis. Treat these as findings for human review.
 
-## Next experiment
-
-The six adopted section prompts and both version-specific Story suites are staged and linted. Six shared cases use identical input JSON and include ordinary controls. Adopted text fidelity is checked against the indexed PDF text; raw PDF layout was not used to establish the match. The new hosted tests have not run: Prompt Interpreter requires authorized GitHub sign-in. See comparison/README.md.
+Adopted text fidelity was checked against the indexed PDF text. The repository includes the [extraction notes](adopted/sources/README.md).

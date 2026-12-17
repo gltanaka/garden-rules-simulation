@@ -1,12 +1,12 @@
 {
-  "entry_path": "prompts/run-walkthrough.prompt.md",
+  "entry_path": "adopted/prompts/run-walkthrough.prompt.md",
   "simulation": {
-    "adopted-mission.context": "fake.prompt(prompts/adopted-mission.prompt.md#context, max_calls=1)",
-    "adopted-participation.eligibility": "fake.prompt(prompts/adopted-participation.prompt.md#eligibility, max_calls=1)",
-    "adopted-assignment.assignment": "fake.prompt(prompts/adopted-assignment.prompt.md#assignment, max_calls=1)",
-    "adopted-enforcement.enforce": "fake.prompt(prompts/adopted-enforcement.prompt.md#enforce, max_calls=1)",
-    "adopted-etiquette.conduct": "fake.prompt(prompts/adopted-etiquette.prompt.md#conduct, max_calls=1)",
-    "adopted-enforcement.hours": "fake.prompt(prompts/adopted-enforcement.prompt.md#hours, max_calls=1)"
+    "adopted-mission.context": "fake.prompt(adopted/prompts/adopted-mission.prompt.md#context, max_calls=1)",
+    "adopted-participation.eligibility": "fake.prompt(adopted/prompts/adopted-participation.prompt.md#eligibility, max_calls=1)",
+    "adopted-assignment.assignment": "fake.prompt(adopted/prompts/adopted-assignment.prompt.md#assignment, max_calls=1)",
+    "adopted-enforcement.enforce": "fake.prompt(adopted/prompts/adopted-enforcement.prompt.md#enforce, max_calls=1)",
+    "adopted-etiquette.conduct": "fake.prompt(adopted/prompts/adopted-etiquette.prompt.md#conduct, max_calls=1)",
+    "adopted-enforcement.hours": "fake.prompt(adopted/prompts/adopted-enforcement.prompt.md#hours, max_calls=1)"
   },
   "steps": [
     {
@@ -57,9 +57,15 @@
           ],
           [
             "calls",
-            "/internal/adopted-enforcement",
+            "/resources/run-walkthrough-adopted-enforcement-enforce",
             "=",
-            2
+            1
+          ],
+          [
+            "calls",
+            "/resources/run-walkthrough-adopted-enforcement-hours",
+            "=",
+            1
           ],
           [
             "calls",

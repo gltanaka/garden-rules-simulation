@@ -1,8 +1,8 @@
 {
-  "entry_path": "prompts/garden-simulator.prompt.md",
+  "entry_path": "proposed/prompts/garden-simulator.prompt.md",
   "simulation": {
-    "plot-responsibility.assess_plot": "port.prompt(prompts/plot-responsibility.prompt.md#assess_plot, max_calls=1)",
-    "notices.assess_enforcement": "port.prompt(prompts/notices.prompt.md#assess_enforcement, max_calls=1)"
+    "plot-responsibility.assess_plot": "fake.prompt(proposed/prompts/plot-responsibility.prompt.md#assess_plot, max_calls=1)",
+    "notices.assess_enforcement": "fake.prompt(proposed/prompts/notices.prompt.md#assess_enforcement, max_calls=1)"
   },
   "steps": [
     {

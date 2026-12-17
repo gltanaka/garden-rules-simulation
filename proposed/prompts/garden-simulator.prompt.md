@@ -15,7 +15,12 @@ Runs a case through the connected sections of the public draft.
 
 | Operation | Takes | Returns | Errors | Calls |
 |---|---|---|---|---|
-| `main` | CLI argv with one JSON story JSON | CLI stdout containing one JSON decision and observed edge values | none | mission.describe_purpose; eligibility.check_eligibility; garden-hours.get_garden; plot-assignment.assess_assignment; fees.assess_fees; plot-responsibility.assess_plot; etiquette.assess_conduct; gardener-expectations.assess_expectations; notices.assess_enforcement |
+| `main` | CLI argv with one JSON story JSON | CLI stdout containing one JSON decision and observed edge values | none | mission.describe_purpose, eligibility.check_eligibility, garden-hours.get_garden, plot-assignment.assess_assignment, fees.assess_fees, plot-responsibility.assess_plot, etiquette.assess_conduct, gardener-expectations.assess_expectations, notices.assess_enforcement |
+
+## External ports
+
+- `plot-responsibility.assess_plot`
+- `notices.assess_enforcement`
 
 ## Dependencies
 
@@ -33,15 +38,7 @@ Runs a case through the connected sections of the public draft.
 
 ## Execute bound section calls
 
-In Prompt Space the simulator resources are exposed under the exact names below. Use the bound resource for each step. Never issue a tool call to a target named port, fake, http, invoke, or tools. Do not pass a resource name inside an unbound port invocation.
-
-| Section | Bound resource name |
-|---|---|
-| III | garden-simulator-garden-hours-get_garden |
-| IV | garden-simulator-plot-assignment-assess_assignment |
-| VI | garden-simulator-plot-responsibility-assess_plot |
-| VIII | garden-simulator-gardener-expectations-assess_expectations |
-| IX | garden-simulator-notices-assess_enforcement |
+Use the peer operation names as resolved by the host. Call the bound peer for each required operation directly.
 
 ## Connect the sections
 

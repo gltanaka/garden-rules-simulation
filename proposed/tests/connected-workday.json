@@ -1,9 +1,9 @@
 {
-  "entry_path": "prompts/garden-workday-route.prompt.md",
+  "entry_path": "proposed/prompts/garden-workday-route.prompt.md",
   "simulation": {
-    "garden-hours.get_garden": "fake.prompt(prompts/garden-hours.prompt.md#get_garden, max_calls=1)",
-    "gardener-expectations.assess_expectations": "fake.prompt(prompts/gardener-expectations.prompt.md#assess_expectations, max_calls=1)",
-    "notices.assess_enforcement": "fake.prompt(prompts/notices.prompt.md#assess_enforcement, max_calls=1)"
+    "garden-hours.get_garden": "fake.prompt(proposed/prompts/garden-hours.prompt.md#get_garden, max_calls=1)",
+    "gardener-expectations.assess_expectations": "fake.prompt(proposed/prompts/gardener-expectations.prompt.md#assess_expectations, max_calls=1)",
+    "notices.assess_enforcement": "fake.prompt(proposed/prompts/notices.prompt.md#assess_enforcement, max_calls=1)"
   },
   "steps": [
     {

@@ -1,10 +1,10 @@
 {
-  "entry_path": "prompts/garden-height-route.prompt.md",
+  "entry_path": "proposed/prompts/garden-height-route.prompt.md",
   "simulation": {
-    "garden-hours.get_garden": "fake.prompt(prompts/garden-hours.prompt.md#get_garden, max_calls=1)",
-    "plot-assignment.assess_assignment": "fake.prompt(prompts/plot-assignment.prompt.md#assess_assignment, max_calls=1)",
-    "plot-responsibility.assess_plot": "fake.prompt(prompts/plot-responsibility.prompt.md#assess_plot, max_calls=1)",
-    "notices.assess_enforcement": "fake.prompt(prompts/notices.prompt.md#assess_enforcement, max_calls=1)"
+    "garden-hours.get_garden": "fake.prompt(proposed/prompts/garden-hours.prompt.md#get_garden, max_calls=1)",
+    "plot-assignment.assess_assignment": "fake.prompt(proposed/prompts/plot-assignment.prompt.md#assess_assignment, max_calls=1)",
+    "plot-responsibility.assess_plot": "fake.prompt(proposed/prompts/plot-responsibility.prompt.md#assess_plot, max_calls=1)",
+    "notices.assess_enforcement": "fake.prompt(proposed/prompts/notices.prompt.md#assess_enforcement, max_calls=1)"
   },
   "steps": [
     {
