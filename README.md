@@ -1,0 +1,21 @@
+# Garden Rules Simulation
+
+Prompt Space research comparing Palo Alto's existing community garden guidelines with the November 24, 2026 proposal. These are community garden program guidelines, not the municipal code as a whole. This is a neutral research demonstration, not legal advice or a prediction of what gardeners will do.
+
+## Sources
+
+- [Existing guidelines, last revised in 2020](https://www.paloalto.gov/files/assets/public/v/2/community-services/parks-and-open-space/community-gardens/revised-garden-guidelines-feb-25-2020-final.docx.pdf). The November 24 staff report identifies this exact document as the existing guidelines and dates approval to May 12, 2021.
+- [November 24 proposed guidelines](https://cityofpaloalto.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ce1b6b4c-04da-4944-bbd6-8081c08cadcf)
+- [November 24 staff report](https://cityofpaloalto.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=28dae5c5-0aea-43cc-acd3-1fe904e21bba)
+
+## Verified in Prompt Space (PDD 0.2.4)
+
+- [Payment and enforcement](https://runtime.promptdriven.ai/r/bd1cd8f1-038e-4af2-9abd-b629cbd00c15): 6 checks passed, with observed calls to the relevant proposal sections.
+- [Height, approval, and enforcement](https://runtime.promptdriven.ai/r/a713f023-e19e-4b40-a2fc-f93813666fb4): 7 checks passed, with observed calls to the relevant proposal sections.
+- [Fertilizer cross-reference](https://runtime.promptdriven.ai/r/5578acd5-b428-4389-8544-65b9c00703a2): 5 checks passed, including the actual proposal cross-reference call.
+
+Passing checks verify the scenario and call trace, not the correctness of the guideline as law or full coverage of the proposal. In the proposal, a timely workday payment may trigger plot loss under a literal reading, and written approval does not clearly resolve the five-foot limit for a taller wooden trellis. Treat these as findings for human review.
+
+## Next experiment
+
+The six adopted section prompts and both version-specific Story suites are staged and linted. Six shared cases use identical input JSON and include ordinary controls. Adopted text fidelity is checked against the indexed PDF text; raw PDF layout was not used to establish the match. The new hosted tests have not run: Prompt Interpreter requires authorized GitHub sign-in. See comparison/README.md.
