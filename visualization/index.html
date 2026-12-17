@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<meta name="description" content="Explore Palo Alto’s adopted and proposed community garden guidelines at Rinconada through a 185-plot Monte Carlo simulation, a 3D viewer, comparison plates and hosted evidence.">
+<title>Garden Rules · Rinconada Community Garden, Palo Alto</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23153d36'/%3E%3Cpath d='M20 32V17M20 25Q7 24 7 12Q20 13 20 25M20 18Q21 6 33 6Q32 18 20 18' fill='%23d5edbc' stroke='%23d5edbc' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#faf9f4;--ink:#153d36;--muted:#455e58;--teal:#126e70;--rule:#bccbc0;--wash:#e8efe6;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);border-top:6px solid var(--ink);font:500 16px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif}
+.wrap{width:min(91%,1320px);margin:auto}
+header,nav,.wordmark,.actions,.links,footer{display:flex;align-items:center;gap:22px}
+header,footer{justify-content:space-between}
+header{min-height:87px;border-bottom:1px solid var(--ink)}
+.wordmark{font:31px/1 var(--serif);letter-spacing:-1.1px;gap:12px}
+.mark{width:43px;height:43px}
+nav{gap:clamp(16px,2.5vw,38px);font-size:15px}
+a{color:inherit;text-decoration:none}
+nav a,.links a,.actions a,footer a{font-weight:650}
+a:focus-visible{outline:3px solid #c08118;outline-offset:5px}
+nav a:hover,.links a:hover,.secondary:hover,footer a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:.28em}
+.out{display:inline-block;width:1em;height:1em;margin-left:.27em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.8}
+.hero{display:grid;grid-template-columns: .86fr 1.14fr;gap:4.5%;align-items:center;padding:clamp(36px,4.7vw,72px) 0}
+.eyebrow{font-size:12px;font-weight:750;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.03;letter-spacing:-.045em}
+h1{font-size:clamp(46px,5.15vw,76px);margin:17px 0 21px}
+h1 em{font-weight:400;color:var(--teal);white-space:nowrap}
+p{color:var(--muted);text-wrap:pretty}
+.intro p{font-size:clamp(16px,1.35vw,19px);max-width:46ch}
+.actions{margin-top:29px;flex-wrap:wrap;gap:16px 24px}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:16px;background:var(--ink);color:white;padding:14px 22px;border-radius:5px}
+.primary:hover{background:var(--teal)}
+.primary svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7}
+.secondary{border-bottom:1px solid var(--rule);font-size:15px}
+.preview{display:block;overflow:hidden;background:var(--wash);border-radius:6px;position:relative}
+.preview:after{position:absolute;inset:0;content:"";border:1px solid #153d3621;border-radius:inherit;pointer-events:none}
+.preview img{width:100%;height:auto;display:block;object-fit:cover}
+.hero img{aspect-ratio:16/10}
+figcaption{display:flex;gap:15px;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:11px}
+figcaption a{color:var(--teal);font-weight:650;white-space:nowrap}figcaption a:hover{text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.7vw,42px);padding:38px 0 48px;border-top:1px solid var(--rule)}
+.cards article{display:flex;flex-direction:column}
+.cards img{aspect-ratio:2.05}
+h2{font-size:clamp(26px,2.32vw,35px);margin:23px 0 13px;letter-spacing:-.032em}
+.cards p{margin-bottom:24px}
+.links{font-size:14px;gap:13px;flex-direction:column;align-items:flex-start;margin-top:auto}
+.links a{color:var(--teal);border-bottom:1px solid var(--rule)}
+.links>a:first-child{display:inline-flex;align-items:center;color:var(--ink);border:1px solid var(--ink);padding:8px 14px;border-radius:4px}
+.links>a:first-child:hover{background:var(--wash);text-decoration:none}
+.sub{display:flex;flex-wrap:wrap;gap:5px 16px}
+footer{border-top:1px solid var(--ink);padding:26px 0 34px;font-size:14px}
+footer p{max-width:85ch}
+footer a{white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+ .preview img{transition:transform .36s ease}
+ .preview:hover img{transform:scale(1.025)}
+}
+@media(max-width:1050px){
+ .wrap{width:92%}.hero{gap:3.6%;grid-template-columns:1fr 1.1fr}
+ h1{font-size:4.9vw}.actions{gap:13px}.primary{padding:12px 16px}
+ .cards{gap:23px}.cards p{font-size:15px}.links{align-items:flex-start;flex-direction:column}
+ figcaption{font-size:12px}.hero img{aspect-ratio:1.5}
+}
+@media(max-width:800px){
+ .wrap{width:min(89%,640px)}header{min-height:75px}.wordmark{font-size:27px}
+ .mark{height:38px;width:38px}nav a:not(:last-child){display:none}
+ .hero{display:flex;flex-direction:column;gap:30px;align-items:stretch}
+ .hero img{aspect-ratio:16/10}h1{font-size:clamp(41px,9.45vw,62px)}
+ .intro p{max-width:55ch}.actions{gap:15px 21px;margin-top:23px}
+ .cards{grid-template-columns:1fr;gap:38px;padding:32px 0}
+ h2{font-size:31px;margin:18px 0 10px}.cards p{font-size:16px;margin-bottom:18px}
+ .links{flex-direction:row;align-items:center;flex-wrap:wrap}.links>a:first-child{white-space:nowrap}footer{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:440px){
+ .wordmark{font-size:24px;gap:8px}nav{font-size:14px}header{gap:10px}
+ .eyebrow{font-size:10.5px;letter-spacing:.11em}.primary{font-size:15px;gap:9px}
+ .secondary{font-size:14px}.actions{gap:12px}.links{gap:12px}.sub{width:100%}
+ figcaption{flex-wrap:wrap;gap:2px 10px}h1{font-size:10.2vw}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="external" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol></svg>
+<div class="wrap">
+<header>
+  <a href="./" class="wordmark" aria-label="Garden Rules home">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="23" fill="#153d36"/>
+      <path d="M8 33q16-9 32 0M12 37q12-7 24 0M18 40q6-4 12 0M23 29V16" stroke="#d8e9bf" stroke-width="1.65" fill="none"/>
+      <path d="M23 25Q12 25 11 13Q23 14 23 25M23 19Q23 7 36 7Q35 18 23 19" fill="#d8e9bf"/>
+    </svg>Garden Rules
+  </a>
+  <nav aria-label="Garden research">
+    <a href="./simcity/">Simulator</a><a href="./web/">3D viewer</a><a href="#sources">Sources</a>
+    <a href="https://github.com/gltanaka/garden-rules-simulation">GitHub<svg class="out" aria-hidden="true"><use href="#external"/></svg></a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="intro">
+      <div class="eyebrow">Palo Alto, California &nbsp; / &nbsp; 185 plots</div>
+      <h1 id="title">Rinconada<br><em>Garden Simulator</em></h1>
+      <p>How might the same garden change under different rules? Compare ten years under the adopted guidelines and the November 24, 2026 proposal. Switch between strict and clarified readings to see which assumptions matter.</p>
+      <div class="actions">
+        <a class="primary" href="./simcity/">Launch simulator <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+        <a class="secondary" href="./simcity-renders/montecarlo-10yr-board.png">10-year board</a>
+      </div>
+    </div>
+    <figure>
+      <a href="./simcity/?preset=strict&amp;year=5&amp;lens=lifecycle&amp;seed=1&amp;runs=200" class="preview"><img src="./simcity-renders/simulator.webp" alt="Open the 185-plot Rinconada SimCity Monte Carlo simulator" width="1440" height="900" fetchpriority="high"></a>
+      <figcaption><span>SimCity Monte Carlo · Year 5, strict reading</span><a href="./simcity-renders/figures.html">Figures &amp; receipts →</a></figcaption>
+    </figure>
+  </section>
+  <section class="cards" aria-label="Plot studies and source material">
+    <article id="viewer">
+      <a class="preview" href="./web/"><img src="./simcity-renders/viewer.webp" width="820" height="400" alt="Explore the wood trellis and height plane in 3D"></a>
+      <h2>Interactive 3D viewer</h2>
+      <p>Orbit a garden plot, compare trellis heights and follow the shared path at eye level.</p>
+      <div class="links"><a href="./web/">Open viewer</a><div class="sub"><a href="./web/?satellite=1">Satellite view</a><a href="./web/?preset=walk">Pathway walk</a></div></div>
+    </article>
+    <article id="plates">
+      <a class="preview" href="./renders/hero-before-after-board.png"><img src="./simcity-renders/plates.webp" width="820" height="400" alt="Open the before-and-after comparison board"></a>
+      <h2>Plates &amp; 3D renders</h2>
+      <p>Measure trellis heights from pathway grade and see what changes for fences, compost and access.</p>
+      <div class="links"><a href="./renders/hero-before-after-board.png">View board</a><div class="sub"><a href="./renders/elevation-height-comparison.png">Elevations</a><a href="./renders/plot-rules-matrix-plate.png">Plot plans</a><a href="./renders/3d-overview-before-after.png">3D pair</a></div></div>
+    </article>
+    <article id="sources">
+      <a class="preview" href="https://github.com/gltanaka/garden-rules-simulation/blob/main/comparison/results.md"><img src="./simcity-renders/sources.webp" width="820" height="400" alt="Rinconada aerial detail. Read the hosted comparison results on GitHub."></a>
+      <h2>Receipts &amp; sources</h2>
+      <p>Trace each matched case to its Prompt Space receipt. Check the site evidence and PDD interface diagrams.</p>
+      <div class="links"><a href="https://github.com/gltanaka/garden-rules-simulation/blob/main/comparison/results.md">Read results<svg class="out" aria-hidden="true"><use href="#external"/></svg></a>
+        <div class="sub"><a href="https://github.com/gltanaka/garden-rules-simulation/blob/main/visualization/site-reference/site-grounding.md">Site notes</a><a href="https://github.com/gltanaka/garden-rules-simulation/tree/main/.pdd/cards/adopted/prompts">Adopted cards</a><a href="https://github.com/gltanaka/garden-rules-simulation/tree/main/.pdd/cards/proposed/prompts">Draft cards</a></div>
+      </div>
+    </article>
+  </section>
+</main>
+<footer>
+  <p>Independent civic research grounded in hosted PDD 0.2.4 Prompt Space receipts. Simulations illustrate assumptions and do not predict City decisions. No legal advice or City endorsement.<br>Aerial imagery © County of Santa Clara, Eagle View-Pictometry International Corp.</p>
+  <a href="https://github.com/gltanaka/garden-rules-simulation#sources">Guideline texts<svg class="out" aria-hidden="true"><use href="#external"/></svg></a>
+</footer>
+</div>
+</body>
+</html>

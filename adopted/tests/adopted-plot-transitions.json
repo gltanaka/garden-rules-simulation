@@ -1,0 +1,110 @@
+{
+  "entry_path": "adopted/prompts/run-plot-rules.prompt.md",
+  "simulation": {
+    "adopted-plot.plot": "fake.prompt(adopted/prompts/adopted-plot.prompt.md#plot, max_calls=1)",
+    "adopted-enforcement.enforce": "fake.prompt(adopted/prompts/adopted-enforcement.prompt.md#enforce, max_calls=1)"
+  },
+  "steps": [
+    {
+      "id": "five-foot-pvc-new",
+      "op": "assess",
+      "input": {
+        "case_id": "five-foot-pvc-new",
+        "facts": {
+          "garden": "Rinconada",
+          "garden_name": "Rinconada",
+          "plot_id": "A1",
+          "assigned": true,
+          "license_status": "active",
+          "holder_role": "primary",
+          "assignment_date": "2027-01-01",
+          "prior_written_coordinator_approval": false,
+          "shades_neighbor": false,
+          "outside_plot": false,
+          "unsafe": false,
+          "secure": true,
+          "stable": true,
+          "tidy": true,
+          "in_good_repair": true,
+          "allows_plot_visibility": true,
+          "industrial_fencing_material": false,
+          "concrete_footings": false,
+          "structure": "trellis",
+          "new_structure": true,
+          "material": "PVC",
+          "color": "green",
+          "outdoor_rated": true,
+          "height_feet": 5,
+          "measured_from_existing_pathway_grade": true,
+          "functional": true,
+          "orderly": true,
+          "consistent_with_garden": true,
+          "gardening_use_months_in_last_12": 4,
+          "notice_stage": null
+        }
+      },
+      "checks": {
+        "pvc-at-five": [
+          ["result", "/case_id", "=", "five-foot-pvc-new"],
+          ["result", "/pvc_limit_ft", "=", 3],
+          ["result", "/pvc_rule", "=", "prohibited"],
+          ["result", "/citations", "contains", "IV.C.4"],
+          ["calls", "/internal/adopted-plot", "=", 1],
+          ["calls", "/internal/adopted-enforcement", "=", 1]
+        ]
+      }
+    },
+    {
+      "id": "enclosed-fence-and-compost",
+      "op": "assess",
+      "input": {
+        "case_id": "enclosed-fence-and-compost",
+        "facts": {
+          "garden": "Rinconada",
+          "garden_name": "Rinconada",
+          "plot_id": "A1",
+          "assigned": true,
+          "license_status": "active",
+          "holder_role": "primary",
+          "assignment_date": "2027-01-01",
+          "prior_written_coordinator_approval": false,
+          "shades_neighbor": false,
+          "outside_plot": false,
+          "unsafe": false,
+          "secure": true,
+          "stable": true,
+          "tidy": true,
+          "in_good_repair": true,
+          "allows_plot_visibility": true,
+          "industrial_fencing_material": false,
+          "concrete_footings": false,
+          "structure": "individual plot perimeter fence",
+          "new_structure": false,
+          "pre_existing_fence": true,
+          "material": "untreated wood and open wire mesh",
+          "height_feet": 3,
+          "measured_from_existing_pathway_grade": true,
+          "fully_enclosed": true,
+          "fully_open_sides_facing_shared_path": 0,
+          "gate": false,
+          "locked": false,
+          "enclosed_water_spigot": false,
+          "personal_compost_container": true,
+          "notice_stage": null
+        }
+      },
+      "checks": {
+        "enclosure-and-bin": [
+          ["result", "/case_id", "=", "enclosed-fence-and-compost"],
+          ["result", "/minimum_open_sides", "=", null],
+          ["result", "/open_side_required", "=", false],
+          ["result", "/compost_rule", "=", "unstated"],
+          ["result", "/citations", "contains", "IV.C.6"],
+          ["result", "/citations", "contains", "IV.C.9"],
+          ["calls", "/internal/adopted-plot", "=", 1],
+          ["calls", "/internal/adopted-enforcement", "=", 1]
+        ]
+      }
+    }
+  ]
+}

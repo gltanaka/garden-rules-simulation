@@ -2,6 +2,19 @@
 
 Prompt Space research comparing Palo Alto's existing community garden guidelines with the November 24, 2026 proposal. These are community garden program guidelines, not the municipal code as a whole. This is a neutral research demonstration, not legal advice or a prediction of what gardeners will do.
 
+## Live interactive hub (GitHub Pages)
+
+- **Garden Rules Hub:** https://gltanaka.github.io/garden-rules-simulation/
+- **185-Plot Rinconada SimCity Monte Carlo Simulator:** https://gltanaka.github.io/garden-rules-simulation/visualization/simcity/
+- **Interactive 3D Plot Viewer:** https://gltanaka.github.io/garden-rules-simulation/visualization/web/ ([satellite drape](https://gltanaka.github.io/garden-rules-simulation/visualization/web/?satellite=1))
+
+## 10-year Monte Carlo simulation (185 Rinconada plots)
+
+[![Ten-year Monte Carlo simulation of Rinconada plots under adopted, strict literal, and clarified readings](visualization/simcity-renders/montecarlo-10yr-board.png)](visualization/simcity-renders/montecarlo-10yr-board.png)
+
+- **SimCity Monte Carlo app:** [visualization/simcity/](visualization/simcity/README.md) — 200+ paired Common-Random-Numbers (CRN) rollouts across 10 years (2027–2036) fed directly from the Prompt Space receipt kernel ([comparison/simcity-kernel.json](comparison/simcity-kernel.json), [evidence notes](comparison/simcity-kernel-evidence.md)).
+- **Static SimCity renders & figures:** [visualization/simcity-renders/](visualization/simcity-renders/README.md) — [10-year board](visualization/simcity-renders/montecarlo-10yr-board.png), [Year 5 strict](visualization/simcity-renders/simcity-year5-strict-vs-adopted.png), [Year 10 strict](visualization/simcity-renders/simcity-year10-strict-vs-adopted.png), [Year 10 clarified](visualization/simcity-renders/simcity-year10-clarified-vs-adopted.png), and [trellis skyline & PVC lens](visualization/simcity-renders/simcity-skyline-lens.png).
+
 ## Before-and-after 3D visualization
 
 [![Aerial and paired 3D overview of the adopted and proposed garden guidelines](visualization/renders/hero-before-after-board.png)](visualization/renders/hero-before-after-board.png)
@@ -22,7 +35,7 @@ Each prompt links to its generated SVG. Browse the [adopted cards](.pdd/cards/ad
 
 ## Hosted comparison (PDD 0.2.4)
 
-The December 17, 2026 hosted runs passed seven of eight test-backed Stories and 105 of 107 checks. Adopted height had two output mismatches. The [comparison report](comparison/results.md) covers all six matched cases, the adopted walkthrough, and the additional proposal tests. It includes receipts and check counts for completed attempts.
+The December 17, 2026 hosted runs passed **11 of 12 test-backed Stories and 184 of 186 checks** (the original 8 paired/proposal Stories at 105/107, plus 4 paired state-transition Stories for PVC, fences, compost, workdays, illness grace, deposit forfeiture, and the 3-year reentry ban at 79/79). Adopted height retained two literal output mismatches. See the [initial comparison report](comparison/results.md) and the full [12-receipt rule kernel evidence](comparison/simcity-kernel-evidence.md).
 
 ## Earlier proposal-only runs
 

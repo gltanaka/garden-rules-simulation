@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <title>Rinconada Garden Simulator · Palo Alto</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23215d41'/%3E%3Cpath fill='%23dcf39a' d='M4 6q10 0 8 12Q4 16 4 6M12 13Q12 4 20 4Q20 13 12 13'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header class="hud">
+      <div class="wrap row">
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 50 50" aria-hidden="true">
+            <rect width="50" height="50" rx="13" fill="#174a37" />
+            <path fill="#b7dc75" d="M24 25C11 26 10 15 10 11C20 11 25 15 24 25" />
+            <path fill="#e1ef9e" d="M26 21C25 11 31 7 40 7C39 17 35 22 26 21" />
+            <path
+              d="M25 29V19M7 32L25 24L43 32L25 41ZM13 35L31 27M19 38L37 30"
+              fill="none"
+              stroke="#eff8cb"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div>
+            <h1>Rinconada Garden Simulator</h1>
+            <div class="subtitle">
+              Palo Alto, CA <em></em>185 plots <em></em>2027–2036<em class="monte"></em
+              ><span class="monte">Monte Carlo</span>
+            </div>
+          </div>
+        </div>
+        <nav>
+          <a href="../web/" aria-label="Single-plot 3D inspector"
+            ><i data-icon="cube"></i><span>3D inspector</span></a
+          >
+          <a href="../../comparison/results.md" aria-label="Prompt Space results"
+            ><i data-icon="document"></i><span>Hosted results</span></a
+          >
+          <button id="notes" aria-label="Model notes">
+            <i data-icon="info"></i><span>Model notes</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="controlbar hud">
+        <label class="field" id="scenarioField"
+          ><span>Scenario</span
+          ><select id="preset" aria-label="Scenario"></select
+        ></label>
+        <button class="primary" id="edit"><i data-icon="tune"></i>Policy &amp; assumptions</button>
+        <div class="spacer"></div>
+        <label class="field"
+          ><span>Map lens</span
+          ><select id="lens" aria-label="Map lens"></select
+        ></label>
+        <label class="field"
+          ><span>Runs</span
+          ><select id="runs" aria-label="Number of runs">
+            <option>50</option>
+            <option selected>200</option>
+            <option>500</option>
+          </select></label
+        >
+        <label class="field"
+          ><span>Seed</span
+          ><input type="number" id="seed" aria-label="Selected seed" min="1" max="200" value="1"
+        /></label>
+      </div>
+      <section id="comparison" aria-label="Paired simulation">
+        <div class="maps">
+          <section class="world">
+            <div class="maphead">
+              <div>
+                <h2>Before</h2>
+                <p>Adopted 2020/2021</p>
+              </div>
+              <div class="stats"></div>
+            </div>
+            <div class="park">
+              <canvas aria-label="Adopted garden. Select any plot to inspect its history."></canvas>
+              <div class="tip" hidden></div>
+            </div>
+          </section>
+          <section class="world after">
+            <div class="maphead">
+              <div>
+                <h2>After</h2>
+                <p>Proposed Nov 24, 2026</p>
+              </div>
+              <div class="stats"></div>
+            </div>
+            <div class="park">
+              <canvas aria-label="Proposed garden. Select any plot to inspect its history."></canvas>
+              <div class="tip" hidden></div>
+            </div>
+          </section>
+          <div class="mapTools hud">
+            <button id="plus" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+            <button id="minus" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+            <button id="reset" title="Fit maps" aria-label="Fit maps"><i data-icon="fit"></i></button>
+          </div>
+          <button id="aerial" class="hud" aria-pressed="false"><i data-icon="layers"></i>Aerial</button>
+          <div id="busy" role="status">Simulating 200 paired runs…</div>
+        </div>
+        <div class="legendRow">
+          <div id="legend"></div>
+          <button id="find" class="hud"><i data-icon="search"></i>Inspect a plot</button>
+        </div>
+        <div id="credit" hidden>
+          County of Santa Clara, Eagle View-Pictometry International Corp. · OrthoImagery2026
+        </div>
+        <div class="timeline">
+          <div class="playgroup">
+            <button id="play" class="hud" aria-label="Play timeline"><i data-icon="play"></i></button>
+            <div>
+              <b id="date"></b>
+              <div id="year"></div>
+            </div>
+          </div>
+          <div class="rail">
+            <input id="time" type="range" min="0" max="120" value="60" aria-label="Month from start" />
+            <div id="years"></div>
+          </div>
+          <div class="timeButtons hud">
+            <button id="prev" aria-label="Previous month"><i data-icon="back"></i></button
+            ><button id="next" aria-label="Next month"><i data-icon="next"></i></button>
+            <select id="speed" aria-label="Playback speed">
+              <option value="2">½×</option>
+              <option value="4" selected>1×</option>
+              <option value="8">2×</option>
+              <option value="16">4×</option>
+            </select>
+          </div>
+        </div>
+      </section>
+      <div class="row sectionTitle">
+        <div class="heading">
+          <h2>Ten-year outcomes</h2>
+          <span id="batch"></span>
+        </div>
+        <div class="chartKey"><span>Before</span><span>After</span><span>10th–90th percentile</span></div>
+      </div>
+      <div id="charts"></div>
+      <details id="numbers">
+        <summary>All monthly indicators <span id="tableTime"></span></summary>
+        <div class="scrollTable">
+          <table>
+            <thead>
+              <tr>
+                <th>Indicator</th>
+                <th>Before · seed</th>
+                <th>After · seed</th>
+                <th>Before · p10 / p50 / p90</th>
+                <th>After · p10 / p50 / p90</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </details>
+      <footer>
+        <div>
+          <b>Scenario model · Illustrative results</b>
+          <p>
+            Simulated households and plot locations. These assumptions do not represent City data or
+            forecasts. No legal advice or City endorsement.
+          </p>
+        </div>
+        <button id="source" class="hud"><i data-icon="info"></i><span>Sources &amp; methods</span></button>
+      </footer>
+    </main>
+    <dialog id="sheet">
+      <div class="dialogHead row">
+        <h2></h2>
+        <button id="close" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>
