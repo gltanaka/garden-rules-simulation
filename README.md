@@ -2,6 +2,14 @@
 
 Prompt Space research comparing Palo Alto's existing community garden guidelines with the November 24, 2026 proposal. These are community garden program guidelines, not the municipal code as a whole. This is a neutral research demonstration, not legal advice or a prediction of what gardeners will do.
 
+## Before-and-after 3D visualization
+
+[![Aerial and paired 3D overview of the adopted and proposed garden guidelines](visualization/renders/hero-before-after-board.png)](visualization/renders/hero-before-after-board.png)
+
+- **Comparison plates & 3D renders:** [visualization/renders/](visualization/renders/README.md) — [height elevations](visualization/renders/elevation-height-comparison.png), [plot access & upkeep plans](visualization/renders/plot-rules-matrix-plate.png), [3D overview](visualization/renders/3d-overview-before-after.png), [6 ft wood](visualization/renders/3d-case1-6ft-wood-before-after.png), [6 ft PVC](visualization/renders/3d-case4-6ft-pvc-before-after.png), [fence & compost](visualization/renders/3d-case5-fence-compost-before-after.png), and [eye-level shared pathway](visualization/renders/3d-eyelevel-pathway-before-after.png).
+- **Interactive 3D WebGL viewer:** [visualization/web/](visualization/web/README.md) — offline Three.js before/after viewer with synced orbit camera, split-wipe slider, 3 ft / 5 ft / 7 ft height planes, and hosted receipt inspector (`python3 -m http.server 8000 --bind 127.0.0.1 --directory visualization`).
+- **Site & aerial grounding:** [visualization/site-reference/site-grounding.md](visualization/site-reference/site-grounding.md) — Rinconada Community Garden (1213 Newell Rd / Newall Rd) winter 2025–26 Santa Clara County 3-inch aerial imagery (County of Santa Clara, Eagle View-Pictometry International Corp.) and City garden photo references.
+
 ## Prompt interface diagrams
 
 Each prompt links to its generated SVG. Browse the [adopted cards](.pdd/cards/adopted/prompts/) or [proposed cards](.pdd/cards/proposed/prompts/) on GitHub. To regenerate locally with PDD CLI 0.2.4, run `pdd draw` from the repository root. Check the result with `pdd draw --check` and commit the cards with their prompt links.

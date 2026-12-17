@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fbfaf5" />
+    <title>Rinconada Community Garden · Guidelines in 3D</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4937'/%3E%3Cpath d='M7 9Q22 8 17 24Q6 24 7 9M18 16Q16 4 27 6Q27 17 18 16' fill='%23d3eaa8'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header class="hud">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" class="mark" aria-hidden="true">
+          <rect width="48" height="48" rx="13" fill="#1f4938" />
+          <path
+            d="M6 32Q23 17 42 32M7 38Q24 23 41 38M14 41Q24 32 34 41M24 26V14"
+            stroke="#e9f3ce"
+            stroke-width="1.9"
+            fill="none"
+          />
+          <path
+            d="M23 22C13 23 9 18 9 11C19 10 23 15 23 22M25 18C24 10 29 6 39 6C38 14 34 18 25 18"
+            fill="#cfe59a"
+          />
+        </svg>
+        <div>
+          <h1>Rinconada Community Garden</h1>
+          <div class="address"><i data-icon="pin"></i>1213 Newall Rd, Palo Alto, CA</div>
+        </div>
+      </div>
+      <nav class="modes segmented" aria-label="Comparison mode">
+        <button data-mode="side-by-side"><i data-icon="dual"></i>Side by side</button>
+        <button data-mode="wipe"><i data-icon="wipe"></i>Wipe</button>
+        <button data-mode="single"><i data-icon="single"></i>Single</button>
+      </nav>
+      <button class="primary" id="inspect">
+        <i data-icon="inspect"></i><span>Simulation inspector</span>
+      </button>
+    </header>
+
+    <main id="stage">
+      <canvas
+        id="garden"
+        aria-label="Interactive 3D garden. Drag to orbit, scroll to zoom, right-drag to pan. Choose a plot to inspect."
+        tabindex="0"
+      ></canvas>
+      <div class="splitLine" aria-hidden="true"></div>
+      <div class="hud compare">
+        <div class="caption old"><strong>Before</strong><span>Adopted 2020/2021</span></div>
+        <div class="caption new"><strong>After</strong><span>Proposed Nov 24, 2026</span></div>
+      </div>
+      <div class="hud singleChoice">
+        <div class="segmented">
+          <button data-mode="before">Before</button><button data-mode="after">After</button>
+        </div>
+        <span id="singleDate"></span>
+      </div>
+      <div id="beforeLabels" class="labels"></div>
+      <div id="afterLabels" class="labels"></div>
+      <div id="wipeControl">
+        <span aria-hidden="true"><i data-icon="arrows"></i></span>
+        <input id="wipe" type="range" min="1" max="99" value="50" aria-label="Reveal adopted view" />
+      </div>
+      <div id="panel" class="hud" hidden></div>
+      <div class="hud navigation floating">
+        <button id="zoomIn" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+        <button id="zoomOut" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+        <button id="reset" title="Reset camera" aria-label="Reset camera">
+          <i data-icon="reset"></i>
+        </button>
+      </div>
+      <div class="hud toolbar floating" aria-label="Scene controls">
+        <button id="camera" aria-expanded="false">
+          <i data-icon="cube"></i><span>Overview</span><i data-icon="up"></i>
+        </button>
+        <div class="divider"></div>
+        <button id="toggleLabels" title="Plot labels">
+          <i data-icon="label"></i><span>Labels</span>
+        </button>
+        <button id="guides" title="Height guides">
+          <i data-icon="measure"></i><span>Height guides</span>
+        </button>
+        <button id="sun" title="Sun angle" aria-expanded="false">
+          <i data-icon="sun"></i><span>Sun angle</span>
+        </button>
+        <div class="divider"></div>
+        <button id="full" title="Full screen" aria-label="Full screen"><i data-icon="full"></i></button>
+        <section class="popup" id="views" hidden>
+          <h3>Camera view</h3>
+          <div id="presets"></div>
+          <h3>Focus on a plot</h3>
+          <div id="plotButtons"></div>
+        </section>
+        <section class="popup" id="lighting" hidden>
+          <div class="line"><strong>Sun elevation</strong><output id="angle"></output></div>
+          <input id="sunAngle" type="range" min="12" max="83" value="46" aria-label="Sun elevation" />
+          <div class="line"><small>Low sun</small><small>High sun</small></div>
+          <p>Illustrative shadows. The matched cases report no neighboring shade.</p>
+        </section>
+      </div>
+      <div id="levels" class="hud floating" hidden>
+        <button data-level="3">3 ft <span>Approval / PVC</span></button>
+        <button data-level="5">5 ft <span>Proposed</span></button>
+        <button data-level="7">7 ft <span>Adopted</span></button>
+      </div>
+      <div id="loading" role="status">Growing the garden…</div>
+    </main>
+    <footer class="hud">
+      <div class="legend">
+        <span><b class="dot fit"></b>Within limit</span>
+        <span><b class="dot unknown"></b>Undetermined</span>
+        <span><b class="dot review"></b>Needs human review</span>
+        <span><b class="dot fail"></b>Noncompliant</span>
+      </div>
+      <button id="about">
+        <i data-icon="info"></i>Advisory demo <span>· No legal advice or City endorsement</span>
+      </button>
+    </footer>
+
+    <dialog id="drawer" aria-labelledby="drawerTitle">
+      <div class="drawerHead">
+        <h2 id="drawerTitle">Simulation inspector</h2>
+        <button id="close" aria-label="Close inspector"><i data-icon="close"></i></button>
+      </div>
+      <div id="caseNav"></div>
+      <article id="findings"></article>
+    </dialog>
+    <noscript>JavaScript and WebGL 2 are required to view this model.</noscript>
+  </body>
+</html>
