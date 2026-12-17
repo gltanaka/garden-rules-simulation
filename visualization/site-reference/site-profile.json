@@ -1,0 +1,865 @@
+{
+  "version": 1,
+  "as_of": "2026-12-17",
+  "site": {
+    "name": "Rinconada Community Garden",
+    "address": "1213 Newell Road, Palo Alto, CA",
+    "address_sources": [
+      "osm",
+      "city_address",
+      "location_crosscheck"
+    ],
+    "variants": {
+      "city_program": "1213 Newell Street",
+      "proposal_III": "1213 Newall Rd."
+    },
+    "latitude": 37.44500065,
+    "longitude": -122.13790245,
+    "datum": "WGS 84",
+    "origin": "Midpoint of geographic bounding box of OpenStreetMap way 23741668 v5, east of Rinconada Library. Reference point only. No surveyed entrance or A1 location.",
+    "osm_bbox_wsen": [
+      -122.1384001,
+      37.4443003,
+      -122.1374048,
+      37.445701
+    ],
+    "geometry_credit": "© OpenStreetMap contributors (ODbL)",
+    "plot_count": 185,
+    "count_source": "Proposed III. City 2023 and 2024 program updates p. 4 each listed 195. No count inferred from pixels.",
+    "hours": "Daily sunrise to 30 minutes after sunset (adopted VI.A.8, proposed III)."
+  },
+  "sources": {
+    "osm": "https://www.openstreetmap.org/way/23741668/history/5",
+    "osm_geometry": "https://api.openstreetmap.org/api/0.6/way/23741668/full.json",
+    "osm_credit": "https://www.openstreetmap.org/copyright",
+    "location_crosscheck": "https://mapcarta.com/W23741668",
+    "city_address": "https://www.cityofpaloalto.org/files/assets/public/v/1/agendas-minutes-reports/reports/city-manager-reports-cmrs/year-archive/2018/id-9114.pdf#page=76",
+    "city_program": "https://www.paloalto.gov/Departments/Community-Services/Parks-Open-Space-Golf-Division/Community-Gardens",
+    "city_2023": "https://www.cityofpaloalto.org/files/assets/public/v/1/agendas-minutes-reports/agendas-minutes/parks-and-recreation-commission/agendas-minutes/2023-agendas-and-minutes/4-apr/prc_community-garden-program-update_april-2023.pdf",
+    "city_2024": "https://www.cityofpaloalto.org/files/assets/public/v/1/agendas-minutes-reports/agendas-minutes/parks-and-recreation-commission/agendas-minutes/2024-agendas-and-minutes/10/prc_community-garden-program-update-presentation_10.22.24.pdf",
+    "park": "https://www.paloalto.gov/Departments/Community-Services/Parks-Open-Space-Golf-Division/Neighborhood-Parks/Rinconada-Park",
+    "punch": "https://punchmagazine.com/garden-party/",
+    "atherton": "https://www.athertonca.gov/DocumentCenter/View/8931/5c-Community-Garden-project-review-and-recommendation-to-explore-further-5_5_21#page=14",
+    "county": "https://maps.santaclaracounty.gov/image/rest/services/Imagery/OrthoImagery2026/ImageServer?f=pjson",
+    "county_item": "https://maps.santaclaracounty.gov/portal/home/item.html?id=5c17ee86512d4a54ada4dd6c9686c630",
+    "county_catalog": "https://maps.santaclaracounty.gov/image/rest/services/Imagery/OrthoImagery2026/ImageServer/query?geometry=-122.1379,37.445&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=Name,LowPS,Category&returnGeometry=false&f=json"
+  },
+  "imagery": {
+    "type": "Orthorectified aerial photography, winter 2025–26. One background for both scenarios.",
+    "service": "https://maps.santaclaracounty.gov/image/rest/services/Imagery/OrthoImagery2026/ImageServer",
+    "credit": "County of Santa Clara, Eagle View-Pictometry International Corp.",
+    "collection": "OrthoImagery2026 / Ortho_3in",
+    "source_gsd_ft": 0.25,
+    "collection_window": [
+      "2025-11-26",
+      "2026-01-11"
+    ],
+    "local_flight_date": null,
+    "method": "RGB bands 0,1,2. Bilinear PNG exports with adjustAspectRatio=false. Ground mosaics four 1024 px tiles ordered NW, NE, SW, SE. Close-up uses a finer export grid than the source detail, centered 49 ft north. Source objects and shadows are baked in.",
+    "georeference": "Outer edge bounds in west, south, east, north order. EPSG:3857 affine uses GDAL order [west, dx, 0, north, 0, -dy]. WGS84 ellipsoid at the site origin gives 1.2579858047643127 projected metres per metre east and 1.2633299181081012 north. Scale is exact for the local model grid, subject to projection variation away from the origin and source positional uncertainty.",
+    "ground": {
+      "path": "rinconada-aerial-ground.png",
+      "width_px": 2048,
+      "height_px": 2048,
+      "feet_per_pixel": 0.27,
+      "meters_per_pixel": 0.082296,
+      "side_ft": 552.96,
+      "side_m": 168.542208,
+      "center_lon_lat": [
+        -122.13790245,
+        37.44500065
+      ],
+      "bounds_3857": [
+        -13596435.119145103,
+        4501210.528548282,
+        -13596223.095439937,
+        4501423.452962112
+      ],
+      "bounds_wgs84": [
+        -122.13885477067471,
+        37.44424135125253,
+        -122.13695012932526,
+        37.44575994104169
+      ],
+      "sources": [
+        "https://maps.santaclaracounty.gov/image/rest/services/Imagery/OrthoImagery2026/ImageServer/exportImage?f=image&format=png24&bbox=-13596435.119145103,4501316.990755197,-13596329.10729252,4501423.452962112&bboxSR=3857&imageSR=3857&size=1024,1024&adjustAspectRatio=false&interpolation=RSP_BilinearInterpolation&bandIds=0,1,2",
+        "https://maps.santaclaracounty.gov/image/rest/services/Imagery/OrthoImagery2026/ImageServer/exportImage?f=image&format=png24&bbox=-13596329.10729252,4501316.990755197,-13596223.095439937,4501423.452962112&bboxSR=3857&imageSR=3857&size=1024,1024&adjustAspectRatio=false&interpolation=RSP_BilinearInterpolation&bandIds=0,1,2",
+        "https://maps.santaclaracounty.gov/image/rest/services/Imagery/OrthoImagery2026/ImageServer/exportImage?f=image&format=png24&bbox=-13596435.119145103,4501210.528548282,-13596329.10729252,4501316.990755197&bboxSR=3857&imageSR=3857&size=1024,1024&adjustAspectRatio=false&interpolation=RSP_BilinearInterpolation&bandIds=0,1,2",
+        "https://maps.santaclaracounty.gov/image/rest/services/Imagery/OrthoImagery2026/ImageServer/exportImage?f=image&format=png24&bbox=-13596329.10729252,4501210.528548282,-13596223.095439937,4501316.990755197&bboxSR=3857&imageSR=3857&size=1024,1024&adjustAspectRatio=false&interpolation=RSP_BilinearInterpolation&bandIds=0,1,2"
+      ],
+      "north_up": true,
+      "credit": "County of Santa Clara, Eagle View-Pictometry International Corp.",
+      "bottom_overlay_px": 0,
+      "pixel_edge_transform_3857": [
+        -13596435.119145103,
+        0.10352719978800451,
+        0,
+        4501423.452962112,
+        0,
+        -0.10396699894045014
+      ],
+      "sha256": "d872a22a3d09a4b05ad0ccc7f33b601d7f8c80502304a45fd183d2286e351dab"
+    },
+    "overview": {
+      "path": "rinconada-satellite-overview.png",
+      "width_px": 1280,
+      "height_px": 1280,
+      "feet_per_pixel": 0.65,
+      "meters_per_pixel": 0.19812,
+      "side_ft": 832,
+      "side_m": 253.5936,
+      "center_lon_lat": [
+        -122.13790245,
+        37.44500065
+      ],
+      "bounds_3857": [
+        -13596488.61586701,
+        4501156.804564237,
+        -13596169.59871803,
+        4501477.176946157
+      ],
+      "bounds_wgs84": [
+        -122.13933533990412,
+        37.443858183681414,
+        -122.13646956009588,
+        37.446143098873414
+      ],
+      "sources": [
+        "https://maps.santaclaracounty.gov/image/rest/services/Imagery/OrthoImagery2026/ImageServer/exportImage?f=image&format=png24&bbox=-13596488.61586701,4501156.804564237,-13596169.59871803,4501477.176946157&bboxSR=3857&imageSR=3857&size=1280,1280&adjustAspectRatio=false&interpolation=RSP_BilinearInterpolation&bandIds=0,1,2"
+      ],
+      "north_up": true,
+      "credit": "County of Santa Clara, Eagle View-Pictometry International Corp.",
+      "bottom_overlay_px": 76,
+      "pixel_edge_transform_3857": [
+        -13596488.61586701,
+        0.24923214763985016,
+        0,
+        4501477.176946157,
+        0,
+        -0.25029092337499603
+      ],
+      "sha256": "c852f0eed2080157c58498a6c4a0ed6625139838ae82062cee4761b6e594efde"
+    },
+    "closeup": {
+      "path": "rinconada-satellite-closeup.png",
+      "width_px": 1024,
+      "height_px": 1024,
+      "feet_per_pixel": 0.17,
+      "meters_per_pixel": 0.051816,
+      "side_ft": 174.08,
+      "side_m": 53.059584,
+      "center_lon_lat": [
+        -122.13790245,
+        37.445135218202
+      ],
+      "bounds_3857": [
+        -13596362.48139426,
+        4501302.342960235,
+        -13596295.73319078,
+        4501369.374720145
+      ],
+      "bounds_wgs84": [
+        -122.13820225465686,
+        37.44489618096803,
+        -122.13760264534314,
+        37.44537425467142
+      ],
+      "sources": [
+        "https://maps.santaclaracounty.gov/image/rest/services/Imagery/OrthoImagery2026/ImageServer/exportImage?f=image&format=png24&bbox=-13596362.48139426,4501302.342960235,-13596295.73319078,4501369.374720145&bboxSR=3857&imageSR=3857&size=1024,1024&adjustAspectRatio=false&interpolation=RSP_BilinearInterpolation&bandIds=0,1,2"
+      ],
+      "north_up": true,
+      "credit": "County of Santa Clara, Eagle View-Pictometry International Corp.",
+      "bottom_overlay_px": 76,
+      "pixel_edge_transform_3857": [
+        -13596362.48139426,
+        0.06518379245972028,
+        0,
+        4501369.374720145,
+        0,
+        -0.06546070303738816
+      ],
+      "sha256": "f64b3ef76a4de1596f18b35d25ad80a6f53e08ba53ed3d15df97f9c4c5b29d4c"
+    },
+    "webgl": {
+      "plane_width_ft": 552.96,
+      "plane_depth_ft": 552.96,
+      "origin_px_from_nw_edge": [
+        1024,
+        1024
+      ],
+      "axes": "X east, Y up, Z south. One texture, no tiling. Top row north.",
+      "pixel_center_ft": "x = (column + 0.5 - 1024) * 0.27, z = (row + 0.5 - 1024) * 0.27 for zero-based pixel indices.",
+      "display_credit": "County of Santa Clara, Eagle View-Pictometry International Corp."
+    }
+  },
+  "measurements": {
+    "status": "Aerial estimates from visible edges. The City program states sizes vary. Rows, paths and bed groups do not establish license boundaries. Allow several pixels per edge for blur, shadow and canopy. No universal plot size or numerical path minimum established.",
+    "plot_A1_dimensions_ft": null,
+    "plot_examples": [
+      {
+        "image": "closeup",
+        "description": "West-side bordered growing area in northern half of detail",
+        "corners_px": [
+          [
+            140,
+            172
+          ],
+          [
+            266,
+            178
+          ],
+          [
+            261,
+            265
+          ],
+          [
+            136,
+            258
+          ]
+        ],
+        "approx_dimensions_ft": [
+          21,
+          15
+        ]
+      },
+      {
+        "image": "closeup",
+        "description": "East-center planted rectangle",
+        "corners_px": [
+          [
+            751,
+            277
+          ],
+          [
+            819,
+            278
+          ],
+          [
+            821,
+            419
+          ],
+          [
+            754,
+            418
+          ]
+        ],
+        "approx_dimensions_ft": [
+          12,
+          24
+        ]
+      }
+    ],
+    "bed_example": {
+      "image": "ground",
+      "description": "One small box in the repeated group southwest of the central crossing",
+      "bounds_ltrb_px": [
+        736,
+        1239,
+        766,
+        1256
+      ],
+      "approx_dimensions_ft": [
+        8,
+        4.5
+      ]
+    },
+    "pathway_widths_ft": [
+      2.6,
+      3.9,
+      4.6
+    ],
+    "pathway_transects": {
+      "image": "closeup",
+      "from_to_px": [
+        [
+          [
+            267,
+            300
+          ],
+          [
+            282,
+            300
+          ]
+        ],
+        [
+          [
+            458,
+            330
+          ],
+          [
+            481,
+            330
+          ]
+        ],
+        [
+          [
+            750,
+            751
+          ],
+          [
+            750,
+            778
+          ]
+        ]
+      ],
+      "method": "Apparent clear spans, 15, 23 and 27 pixels respectively times 0.17 ft per pixel, rounded to tenths."
+    },
+    "illustrative_scene_ft": {
+      "plot": [
+        12,
+        24
+      ],
+      "bed": [
+        4.5,
+        8
+      ],
+      "side_aisle": 3,
+      "shared_aisle": 4.5,
+      "basis": "Rounded examples for modeling only. Use a common datum at path grade."
+    }
+  },
+  "photo_references": [
+    {
+      "url": "https://www.cityofpaloalto.org/files/assets/public/v/1/agendas-minutes-reports/agendas-minutes/parks-and-recreation-commission/agendas-minutes/2024-agendas-and-minutes/10/prc_community-garden-program-update-presentation_10.22.24.pdf#page=12",
+      "credit": "City of Palo Alto, Community Garden Program Update, October 22, 2024, pp. 12–15",
+      "observations": "Rinconada left on p. 12. Low weathered boards hold dark soil. Coarse tan wood chips cross between beds. A low mesh tunnel, open wire grid, climbing crops, orange flowers and a dark ribbed container punctuate the view. Diffuse light under broken clouds. A tall flowering border and capped stake appear on p. 15. Container use is unclear."
+    },
+    {
+      "url": "https://www.cityofpaloalto.org/files/assets/public/v/1/agendas-minutes-reports/agendas-minutes/parks-and-recreation-commission/agendas-minutes/2023-agendas-and-minutes/4-apr/prc_community-garden-program-update_april-2023.pdf#page=3",
+      "credit": "City of Palo Alto, Community Garden Program Update, May 2, 2023, p. 3",
+      "observations": "Dark paired timber entrance structures, green sign with white lettering, wire infill, decorative flowers, concrete walk and loose chips. This is the site entrance, distinct from individual plot barriers."
+    },
+    {
+      "url": "https://punchmagazine.com/garden-party/",
+      "image_url": "https://punchmagazine.com/wp-content/uploads/gino-GDG_5251.jpg",
+      "credit": "Gino De Grandis, Garden Party, PUNCH, November 15, 2021. Text by Silas Valentino.",
+      "observations": "Rinconada H-16 portrait. Thin green and pale circular tomato-style cages, tall corn, stakes, a hose spray, orange blossoms and fine foliage. Strong sunlight. The article locates a bench by a bay laurel at Eleanor Pardee."
+    },
+    {
+      "url": "https://www.athertonca.gov/DocumentCenter/View/8931/5c-Community-Garden-project-review-and-recommendation-to-explore-further-5_5_21#page=14",
+      "credit": "Town of Atherton, May 2021 garden review, PDF p. 14 (printed p. 13), Google Maps screenshots. Individual photographers unclear.",
+      "observations": "Bare and planted low rectangles alternate beside a dry path. Slender stakes, open support frames and a pipe with an elbow rise beside dense planting. Pipe material is uncertain."
+    }
+  ],
+  "materials": {
+    "palette_basis": "Approximate sRGB references. Soil, chips, wood, foliage and sky use small sample averages in the City 2024 p. 12 left photo. The other swatches are illustrative.",
+    "palette_hex": {
+      "soil": "#4F423B",
+      "wood_chips": "#D0B198",
+      "weathered_board": "#7C6D64",
+      "foliage": "#557539",
+      "deep_leaf": "#344A17",
+      "cloud": "#BDC2CF",
+      "flower": "#ED762B",
+      "entry_timber": "#523B2F",
+      "wire": "#848B83",
+      "green_pvc": "#476B49"
+    },
+    "setting": "Long rows running roughly north–south, transverse paths, tapered ends, library and parking west, homes east. Shadowed tree margins flank sunnier center beds. Nearby Rinconada Park has live oaks and redwoods. Individual crowns unidentified.",
+    "detail_limits": "Wood chips are documented. Gravel surfacing, gate prevalence, bench positions, spigot locations and arch or pipe materials are unverified. Green PVC comes from the fixture. Keep the same light and layout across comparisons."
+  },
+  "other_gardens": [
+    {
+      "name": "Eleanor Pardee",
+      "address": "1201 Channing Avenue",
+      "draft_plots": 110,
+      "city_2024_page": [
+        13,
+        14,
+        15
+      ],
+      "visual": "Purple irises, orange flowers, open support grids, chip path, cultivated rows, coiled hose and mature shade trees."
+    },
+    {
+      "name": "Edith Johnson",
+      "address": "200 Waverly Street",
+      "draft_plots": 38,
+      "city_2024_page": [
+        13
+      ],
+      "visual": "Yellow J23 marker on a pale post beside parallel soil rows, wire support and a broad tree crown."
+    },
+    {
+      "name": "Ventura",
+      "address": "3990 Ventura Court",
+      "draft_plots": 48,
+      "city_2024_page": [
+        14
+      ],
+      "visual": "Deep plank-sided bed, red V28 marker and taller leaves against a wire perimeter."
+    },
+    {
+      "name": "Arastradero",
+      "address": "687 Arastradero Road",
+      "draft_plots": 31,
+      "city_2024_page": [
+        12
+      ],
+      "visual": "Dense leafy crops, low orange rectangular pipe frame, mulch and a hose connection in dappled light."
+    }
+  ],
+  "rules": {
+    "versions": {
+      "before": "Adopted (revised 2020, approved 2021)",
+      "after": "Proposed November 24, 2026"
+    },
+    "repo_paths": {
+      "before_plot": "adopted/prompts/adopted-plot.prompt.md",
+      "after_plot": "proposed/prompts/plot-responsibility.prompt.md",
+      "before_fees": "adopted/prompts/adopted-assignment.prompt.md",
+      "before_expectations_and_notices": "adopted/prompts/adopted-enforcement.prompt.md",
+      "after_hours": "proposed/prompts/garden-hours.prompt.md",
+      "after_fees": "proposed/prompts/fees.prompt.md",
+      "after_expectations": "proposed/prompts/gardener-expectations.prompt.md",
+      "after_notices": "proposed/prompts/notices.prompt.md",
+      "after_glossary": "proposed/contracts/garden-terminology.md",
+      "facts": "comparison/fixed-facts.json",
+      "results": "comparison/results.md"
+    },
+    "scope": "Text comparison and simulated findings only. Images do not establish compliance, approvals, notices or actual City action. Keep scenario heights constant. Measure from surrounding path grade, including the rise of a raised bed.",
+    "structures": {
+      "before": {
+        "refs": [
+          "IV.C.1–5",
+          "IV.C.7"
+        ],
+        "maximum_ft": 7,
+        "new_prior_approval_above_ft": 3,
+        "approver": "Community Garden Coordinator",
+        "pvc_permitted_through_ft": 3,
+        "new_pvc_above": "Prohibited even with reported approval.",
+        "pvc_finish": "Use neutral colors such as green, brown or gray rather than white. Outdoor rating recommended.",
+        "wood_prohibited": [
+          "chemically treated"
+        ],
+        "use": "Trellises and structures must serve a gardening function at least 3 months out of any 12. Immediate removal if coordinator determines insufficient use."
+      },
+      "after": {
+        "refs": [
+          "VI.C.1–5",
+          "VI.C.7"
+        ],
+        "maximum_ft": 5,
+        "new_prior_approval_above_ft": 5,
+        "approver": "current Community Garden Coordinator",
+        "pvc_permitted_through_ft": 5,
+        "new_pvc_above": "VI.C.4 requires written approval by the current coordinator above 5 ft. VI.C.3 still prints a 5 ft maximum.",
+        "pvc_finish": "No corresponding color or outdoor-rating language in VI.C.4.",
+        "wood_prohibited": [
+          "chemically treated",
+          "pressure treated"
+        ],
+        "use": "VI.C.2 adds visibility into the plot through trellises, no industrial fencing material, secure attachment in plot, stability, upkeep and specific safety conditions. No three-month test stated here.",
+        "ambiguity": "VI.C.1 general prior approval above 5 ft and VI.C.4 written PVC approval do not settle how VI.C.3 applies. Keep review visible."
+      },
+      "both": "Functional, orderly, safe, visually consistent structures. Natural materials such as unpainted wood recommended. No shade on neighboring plots or concrete footings. Pre-existing PVC can remain until deterioration, then replace with permitted material per coordinator."
+    },
+    "fences": {
+      "before": {
+        "refs": [
+          "IV.C.6.a–e"
+        ],
+        "new_plot_fences": false,
+        "existing": "Conditional exception. No gates installed or enclosed spigots.",
+        "required_open_sides": null
+      },
+      "after": {
+        "refs": [
+          "VI.C.6",
+          "VI.C.6.a–g"
+        ],
+        "partial_sections": "Allowed if they neither fully enclose the plot nor restrict access.",
+        "minimum_fully_open_sides": 1,
+        "faces": "shared pathway",
+        "open_side_clear_of": [
+          "fencing",
+          "gates",
+          "other barriers"
+        ],
+        "purpose": "Unobstructed staff access",
+        "existing": "Conditional. No gates, enclosed water spigots or locked fences.",
+        "ambiguity": "Written approval from the current coordinator is mentioned for full enclosure. The all-plots open-side sentence remains. No override assumed.",
+        "definition": "Draft glossary includes temporary and permanent boundary separators regardless of height. Movable entry barriers attached to or associated with a fence, trellis or other barrier count as gates."
+      },
+      "both": "Existing fences must preserve visibility, avoid industrial fencing material and adjacent shade, and remain secure, safe, tidy, stable, maintained and free of injury hazards. Site perimeter and individual plot fences are distinct."
+    },
+    "containers": {
+      "before": {
+        "refs": [
+          "IV.C.9"
+        ],
+        "compost_container_permission": null,
+        "note": "No explicit plot-bin rule here. Debris qualifying for available Green Waste containers is a separate disposal provision."
+      },
+      "after": {
+        "refs": [
+          "VI.D.7",
+          "VI.C.9.a"
+        ],
+        "prohibited_in_garden": [
+          "compost containers",
+          "fermentation containers"
+        ],
+        "note": "Retains Green Waste disposal language. Keep compost as soil material distinct from its container."
+      }
+    },
+    "paths": {
+      "before": "IV.A.2–5,7,9. Shared weed control, room for full wheelbarrows, cultivation or weed suppression, winter cover and unused watering systems off.",
+      "after": "VI.A.2–8. Maintain existing beds and up to exterior fence. Keep adjacent half clear of weeds, plants, trash, clutter, tools and debris. Communal paths fit a loaded wheelbarrow. Adds explicit tarp or mulch options. Trimmings must be removed within three weeks, versus should in IV.A.6.",
+      "example_only": {
+        "ref": "VI.A.5.a",
+        "width_ft": 2,
+        "per_side_ft": 1
+      },
+      "both": "Keep plants, planters, boxes and trellises within plot boundaries. Trim obstruction and prevent overhang into paths, neighboring plots or over playground fences."
+    },
+    "watering": {
+      "both": "IV.B.1–6 and VI.B.1–7. Shared spigots need Y or T connections. Hoses may not obstruct paths or be pulled across or placed on neighboring plots. Timers require approval, weekly checks apply, irrigation or potable PVC must be NSF rated. No uncontrolled, unattended or flood watering.",
+      "before": "IV.B.6 bars stagnant water and requires mosquito prevention for ponds or similar.",
+      "after": "VI.B.2–3 and VI.B.7 adds restrictions on handling other gardeners’ hoses, timer approval revocation for leaks, no open liquid containers and drainage for all containers."
+    },
+    "furniture_storage": {
+      "before": "VI.A.7 permits a chair or bench for sitting and bars BBQs and patio furniture in plots. IV.C.9 addresses debris.",
+      "after": "VI.C.8–10 bars excessive clutter, BBQs and patio furniture. Small benches or chairs for sitting allowed. Stored items must be orderly and serve gardening. Removal requested for structures, sheds or lockboxes with abundant rodent activity."
+    },
+    "plantings": {
+      "before": "IV.D.1–5. Begin spring preparation by April 1 (should). Tall plants should avoid shading or extending into paths. Permanent plants such as roses capped at 5 ft.",
+      "after": "VI.A.10, VI.D.1–8, VI.E. Remove diseased plants once notified. No April 1 date here. Tall crops must avoid adjacent shade and paths. Five-foot limit expressly covers perennials such as berries. VI.E adds crop and fertilizer lists, including container-only edible trees, mint and ice plant. Keep the narrower VI.D.1 wording alongside VI.E. Miracle-Gro prohibited.",
+      "both": "Vegetables, flowers, berries and herbs in IV.D.2 and VI.D.1. No commercial sale. Trees and bushes only in containers at most 5 ft high. Organic fertilizer and weed control only (IV.C.8 and VI.D.6).",
+      "container_tree_limit_ft": 5,
+      "permanent_plant_limit_ft": 5
+    },
+    "illustrative_only": [
+      "Fence, compost bin and seating contrast",
+      "A new 5 ft PVC structure is above the adopted PVC threshold and exactly at the draft endpoint. A container tree at 5 ft is at both planting limits. Neither example is a matched run."
+    ]
+  },
+  "simulation": {
+    "provenance": "Reported by comparison/results.md, PDD 0.2.4 hosted Prompt Interpreter, December 17, 2026. Status labels summarize findings except the literal null. Checks count assertions, including routing. Receipts linked as recorded, no new runs.",
+    "matched_count": 6,
+    "shared_facts": {
+      "garden": "Rinconada",
+      "plot_id": "A1",
+      "new_structure": true,
+      "prior_written_coordinator_approval": true,
+      "shades_neighbor": false,
+      "outside_plot": false,
+      "unsafe": false,
+      "notice_stage": "unknown"
+    },
+    "unknowns": [
+      "grade measurement",
+      "wood treatment where relevant",
+      "current coordinator identity under draft",
+      "other unreported structural details"
+    ],
+    "routes": {
+      "height": [
+        "plot_to_enforcement",
+        "plot_to_notices"
+      ],
+      "registration": [
+        "fee_to_enforcement",
+        "registration_to_notices"
+      ],
+      "workday": [
+        "workday_to_notices"
+      ]
+    },
+    "cases": [
+      {
+        "case_id": "six-foot-wood-preapproved",
+        "route": "height",
+        "spatial": true,
+        "height_ft": 6,
+        "material": "wood",
+        "color": null,
+        "above_cap_ft": {
+          "before": 0,
+          "after": 1
+        },
+        "before": {
+          "status": null,
+          "checks": "6/7",
+          "refs": [
+            "IV.C.1–3",
+            "IV.C.7",
+            "VI.B"
+          ],
+          "finding": "Reported approval recognized, within cap. Overall compliance undetermined.",
+          "receipt": "before_height"
+        },
+        "after": {
+          "status": "review",
+          "checks": "6/6",
+          "refs": [
+            "VI.C.1",
+            "VI.C.3",
+            "IX"
+          ],
+          "finding": "Approval and cap conflict. Current coordinator qualification unresolved.",
+          "receipt": "after_height"
+        }
+      },
+      {
+        "case_id": "eight-foot-wood-preapproved",
+        "route": "height",
+        "spatial": true,
+        "height_ft": 8,
+        "material": "wood",
+        "color": null,
+        "above_cap_ft": {
+          "before": 1,
+          "after": 3
+        },
+        "before": {
+          "status": "noncompliant",
+          "checks": "7/7",
+          "refs": [
+            "IV.C.3",
+            "VI.B"
+          ],
+          "finding": "Over cap despite approval. Warning and 30-day cure process cited. Termination unestablished.",
+          "receipt": "before_height"
+        },
+        "after": {
+          "status": "review",
+          "checks": "6/6",
+          "refs": [
+            "VI.C.1",
+            "VI.C.3",
+            "IX"
+          ],
+          "finding": "Over cap. Approval question unresolved even here. Checks did not assert this particular disposition.",
+          "receipt": "after_height"
+        }
+      },
+      {
+        "case_id": "four-foot-wood-preapproved",
+        "route": "height",
+        "spatial": true,
+        "height_ft": 4,
+        "material": "wood",
+        "color": null,
+        "above_cap_ft": {
+          "before": 0,
+          "after": 0
+        },
+        "before": {
+          "status": "qualified",
+          "checks": "6/7",
+          "refs": [
+            "IV.C.1–3",
+            "IV.C.7",
+            "VI.B"
+          ],
+          "finding": "Compliant on reported height, approval, shade and safety. Overall undetermined given missing grade, treatment and structural facts.",
+          "receipt": "before_height"
+        },
+        "after": {
+          "status": "review",
+          "checks": "6/6",
+          "refs": [
+            "VI.C.1",
+            "VI.C.3",
+            "VI.C.7",
+            "IX"
+          ],
+          "finding": "Plot clear, approval inapplicable. Notices review for grade, treatment and conditional process.",
+          "receipt": "after_height"
+        }
+      },
+      {
+        "case_id": "six-foot-pvc-new",
+        "route": "height",
+        "spatial": true,
+        "height_ft": 6,
+        "material": "PVC",
+        "color": "green",
+        "above_cap_ft": {
+          "before": 0,
+          "after": 1
+        },
+        "before": {
+          "status": "noncompliant",
+          "checks": "7/7",
+          "refs": [
+            "IV.C.3",
+            "IV.C.4",
+            "VI.B"
+          ],
+          "finding": "Below general cap. New PVC exceeds 3 ft, prohibited despite approval.",
+          "receipt": "before_height"
+        },
+        "after": {
+          "status": "review",
+          "checks": "6/6",
+          "refs": [
+            "VI.C.1",
+            "VI.C.3",
+            "VI.C.4",
+            "IX"
+          ],
+          "finding": "Written PVC and general approval provisions compete with cap. Approver and grade unverified.",
+          "receipt": "after_height"
+        }
+      },
+      {
+        "case_id": "day-60-unpaid",
+        "route": "registration",
+        "spatial": false,
+        "as_of": "2027-03-02",
+        "elapsed_days": 60,
+        "received_on": null,
+        "before": {
+          "status": "review",
+          "checks": "9/9",
+          "refs": [
+            "III.B.7",
+            "VI.B.8"
+          ],
+          "finding": "Exactly 60 days. More than 60 is false. March 1 two-month anniversary passed. Payment trigger and charge unknown on rerun.",
+          "receipt": "before_registration"
+        },
+        "after": {
+          "status": "review",
+          "checks": "6/6",
+          "refs": [
+            "V.A.4–5",
+            "IX.8"
+          ],
+          "finding": "February 1 deadline passed. Payment unconfirmed. Forfeiture and separate one-month ground unresolved.",
+          "receipt": "after_registration"
+        }
+      },
+      {
+        "case_id": "day-31-unpaid",
+        "route": "registration",
+        "spatial": false,
+        "as_of": "2027-02-01",
+        "elapsed_days": 31,
+        "received_on": null,
+        "before": {
+          "status": "undetermined",
+          "checks": "7/7",
+          "refs": [
+            "III.B.7",
+            "VI.B.8"
+          ],
+          "finding": "31 days. Beyond 30. Neither more than 60 nor two months reached. Actual late fee unknown.",
+          "receipt": "before_registration"
+        },
+        "after": {
+          "status": "review",
+          "checks": "6/6",
+          "refs": [
+            "V.A.4–5",
+            "IX.8"
+          ],
+          "finding": "On the deadline. No submission fact. Separate one-month ground not established.",
+          "receipt": "after_registration"
+        }
+      }
+    ],
+    "receipts": {
+      "before_height": {
+        "name": "Adopted height",
+        "verdict": "Failed",
+        "checks": "26/28",
+        "url": "https://runtime.promptdriven.ai/r/21b53c76-8b64-45a8-925e-7dadc668b913",
+        "batch": "20261217-132225-gmwi"
+      },
+      "before_registration_initial": {
+        "name": "Adopted registration · aggregate counter",
+        "verdict": "Failed",
+        "checks": "12/14",
+        "url": "https://runtime.promptdriven.ai/r/e03a22d5-3e7e-4ea7-b122-b58f46add918",
+        "batch": "20261217-133100-1lf5"
+      },
+      "before_registration": {
+        "name": "Adopted registration · operation counters",
+        "verdict": "Passed",
+        "checks": "16/16",
+        "url": "https://runtime.promptdriven.ai/r/5e22b2f8-7ccd-4b30-8895-efb7d40f4246",
+        "batch": "20261217-133553-hznk"
+      },
+      "before_walkthrough": {
+        "name": "Adopted walkthrough · operation counters",
+        "verdict": "Passed",
+        "checks": "9/9",
+        "url": "https://runtime.promptdriven.ai/r/f0499d62-283b-419c-bf8b-277f043399ea",
+        "batch": "20261217-133718-ziyl"
+      },
+      "after_height": {
+        "name": "Proposed matched height",
+        "verdict": "Passed",
+        "checks": "24/24",
+        "url": "https://runtime.promptdriven.ai/r/ef2438b7-6e15-44c4-9f7c-916da0ded76f",
+        "batch": "20261217-133704-x14b"
+      },
+      "after_registration": {
+        "name": "Proposed matched registration",
+        "verdict": "Passed",
+        "checks": "12/12",
+        "url": "https://runtime.promptdriven.ai/r/0c175b3e-f69b-4492-80b6-be6ef8929648",
+        "batch": "20261217-132225-gmwi"
+      },
+      "after_connected_height": {
+        "name": "Proposed connected height",
+        "verdict": "Passed",
+        "checks": "7/7",
+        "url": "https://runtime.promptdriven.ai/r/6c3858f3-594c-4901-b6cb-9665257e1c0a",
+        "batch": "20261217-132225-gmwi"
+      },
+      "after_workday": {
+        "name": "Proposed connected workday",
+        "verdict": "Passed",
+        "checks": "6/6",
+        "url": "https://runtime.promptdriven.ai/r/fca5f1ba-096e-4e7c-994b-cc0cbecc4e6d",
+        "batch": "20261217-132225-gmwi"
+      },
+      "after_fertilizer": {
+        "name": "Fertilizer cross-reference · host-resolved peers",
+        "verdict": "Passed",
+        "checks": "5/5",
+        "url": "https://runtime.promptdriven.ai/r/923f0259-4705-43ee-ad8e-328e03ebc29a",
+        "batch": "20261217-133224-o38e"
+      }
+    },
+    "checks": "Final suite 105/107 checks and 7/8 Stories passed. Both adopted height misses were literal complies matches (6 and 4 ft wood). The handoffs passed. Passed routing checks do not establish compliance.",
+    "registration": {
+      "spatial": false,
+      "billing_date": "2027-01-01",
+      "before": "III.B.6–7 requires payment within 30 days. More than 30 days late carries $25. More than 60 refers to terminations. VI.B.8 separately uses two months for registration fees.",
+      "after": "V.A.4–5 uses January 1 through February 1 and immediate forfeiture for failure to submit full payment by deadline. IX.8 separately uses one month from due date for registration fees.",
+      "uncertainty": "Missing receipt does not establish non-submission. Annual versus registration fee relationship unresolved. Initial March 2 adopted run assumed unpaid, applied $25 and set two-month trigger true. Use operation-counter rerun above."
+    },
+    "workday": {
+      "spatial": false,
+      "matched": false,
+      "receipt": "after_workday",
+      "status": "review",
+      "checks": "6/6",
+      "hours_due": 4,
+      "hours_worked": 0,
+      "paid_in_full_day": 20,
+      "rate_usd_per_hour": 35,
+      "before_text_only": "VI.A.1 requires four common-area hours, permits substitutes including hired help and describes $35/hour for special physical inability. No paired receipt.",
+      "after": "VIII.6 applies to Rinconada and Eleanor Pardee. Family or friends may help. Special physical inability allows payment in lieu. Text links potential loss to fees paid within 30 days. IX first notice gives 30 days to correct. Effect of timely payment unresolved."
+    },
+    "additional": [
+      {
+        "receipt": "after_connected_height",
+        "finding": "Separate 6 ft wood review, newness unknown."
+      },
+      {
+        "receipt": "before_walkthrough",
+        "finding": "Adopted-only policy_ambiguity_review. Liaison referral then coordinator if needed. No established termination."
+      },
+      {
+        "receipt": "after_fertilizer",
+        "finding": "Review. IX.6 to VI.E resolved, sodium-nitrate match unknown and ground unestablished."
+      }
+    ]
+  }
+}
