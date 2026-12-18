@@ -632,6 +632,17 @@ dialog::backdrop {
 #caseNav button:last-child {
   flex: 1.6;
 }
+.readerLinks {
+  display: flex;
+  gap: 18px;
+  padding: 12px 24px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.readerLinks a, #findings a {
+  color: #246445;
+  text-underline-offset: 3px;
+}
 #findings {
   overflow-y: auto;
   padding: 22px 24px 38px;

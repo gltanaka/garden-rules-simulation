@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f4">
+  <title>Prompts &amp; graph · Garden Rules</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23153d36'/%3E%3Cpath d='M20 32V17M20 25Q7 24 7 12Q20 13 20 25M20 18Q21 6 33 6Q32 18 20 18' fill='%23d5edbc' stroke='%23d5edbc' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<div class="wrap">
+  <header id="top">
+    <a class="wordmark" href="../">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#153d36"/>
+        <path d="M8 33q16-9 32 0M12 37q12-7 24 0M18 40q6-4 12 0M23 29V16" stroke="#d8e9bf" stroke-width="1.65" fill="none"/>
+        <path d="M23 25Q12 25 11 13Q23 14 23 25M23 19Q23 7 36 7Q35 18 23 19" fill="#d8e9bf"/>
+      </svg>Garden Rules
+    </a>
+    <nav aria-label="Garden research">
+      <a href="../">Hub</a><a href="../simcity/">SimCity simulator</a><a href="../web/">3D viewer</a>
+    </nav>
+  </header>
+  <main>
+    <section aria-labelledby="title">
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Palo Alto &nbsp; / &nbsp; Community garden guidelines</div>
+          <h1 id="title">Prompt <em>architecture</em></h1>
+        </div>
+        <a class="action" href="#reader">Document reader ↓</a>
+      </div>
+      <p class="lead">Follow a case across the guidelines. Select a section or route to read its prompt and interface diagram.</p>
+      <div id="filters" role="group" aria-label="Highlight a route"></div>
+      <div class="key">
+        <span><i></i>Typed handoff</span><span class="review"><i></i>Needs review</span>
+        <span class="reference"><i></i>Source cross-reference</span>
+      </div>
+      <div id="graphs"></div>
+      <div class="notes">
+        <p><b>Two clocks.</b> Adopted III.B.7 refers late payments to VI.B.8 after more than 60 days. VI.B.8 uses two calendar months.</p>
+        <p><b>Four open questions.</b> The proposal leaves payment timing, wood and PVC approvals, and workday payments under review. IX.6 cites VI.E, which sends the fertilizer check back to IX.</p>
+      </div>
+      <details class="guide">
+        <summary>How to read the connections</summary>
+        <p>Read left to right. Roman numerals identify sections within each version. A repeated number means the handoff stays inside one prompt. Route cards list the sections they can call, including alternate branches. A filter shows just the branches for that topic.</p>
+        <p>The <a href="?doc=evidence/proposed-dependency-map.md">dependency map</a> names the relationships. The <a href="?doc=proposed/contracts/garden-simulation.md">proposed contracts</a> use AssignmentTerm for the licensed plot, FeeStatus for fees, PlotCompliance for plot findings and ExpectationsOutcome for workday results. LicenseDisposition carries termination facts into later decisions. See also the <a href="?doc=adopted/contracts/adopted-contracts.md">adopted contracts</a>.</p>
+      </details>
+    </section>
+    <section id="reader" aria-label="Document reader" tabindex="-1">
+      <div class="reader-head"><h2>Document reader</h2><a href="#top">Back to graph ↑</a></div>
+      <nav id="reports" aria-label="Reports"></nav>
+      <div class="file"><span id="path"></span><a id="raw" target="_blank" rel="noopener noreferrer">View raw on GitHub ↗</a></div>
+      <article id="document" aria-busy="true"></article>
+    </section>
+  </main>
+  <footer><a href="?doc=README.md">About this research</a><a href="#top">Back to graph ↑</a></footer>
+</div>
+</body>
+</html>

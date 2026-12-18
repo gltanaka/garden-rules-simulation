@@ -1,0 +1,196 @@
+:root {
+  --paper: #faf9f4;
+  --ink: #153d36;
+  --teal: #126e70;
+  --muted: #455e58;
+  --rule: #bccbc0;
+  --wash: #e8efe6;
+  --amber: #c08118;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  border-top: 6px solid var(--ink);
+  font: 500 16px/1.55 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+.wrap { width: min(91%, 1270px); margin: auto }
+h1, h2, h3, p { margin: 0 }
+h1, h2, h3 { font: 400 34px/1.12 var(--serif); letter-spacing: -.035em }
+a { color: var(--teal); text-underline-offset: .2em }
+a:hover { color: var(--ink) }
+header, nav, .wordmark, .intro, #filters, .key, .key span, .columns-head, .reader-head, .file, footer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+header, .intro, .columns-head, .reader-head, .file, footer { justify-content: space-between }
+header { min-height: 82px; border-bottom: 1px solid var(--ink) }
+header a, footer a, .reader-head a, .action, #reports a, .file a {
+  font-size: 15px; font-weight: 650; text-decoration: none; color: inherit;
+}
+header a:hover, footer a:hover, .reader-head a:hover, .file a:hover { color: var(--teal); text-decoration: underline }
+.wordmark { font: 31px/1 var(--serif); letter-spacing: -1.1px; gap: 12px }
+.wordmark svg { width: 43px }
+nav { gap: clamp(16px, 2.5vw, 38px) }
+.intro { margin: 32px 0 10px; align-items: end }
+.eyebrow, .columns-head, .routes-label {
+  font-size: 11.5px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: var(--teal);
+}
+h1 { font-size: clamp(44px, 4.5vw, 66px); letter-spacing: -.048em; margin-top: 6px }
+h1 em { color: var(--teal); font-weight: 400 }
+.lead { color: var(--muted); font-size: 17px }
+.action { border-bottom: 1px solid var(--rule); padding-bottom: 3px; margin-bottom: 6px }
+#filters { margin: 23px 0 15px; gap: 8px }
+button, #reports a {
+  padding: 8px 16px; background: transparent; border-radius: 30px; color: var(--ink);
+  border: 1px solid var(--rule); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+button:hover, #reports a:hover { background: var(--wash) }
+[aria-pressed="true"], #reports a[aria-current="true"] { background: var(--ink); color: white; border-color: var(--ink) }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px }
+.key { gap: 8px 23px; color: var(--muted); font-size: 13px; margin-bottom: 16px }
+.key span { gap: 7px }
+.key i { width: 24px; border-top: 2px solid var(--teal) }
+.key .review i { border-color: var(--amber) }
+.key .reference i { border-top-style: dashed }
+#graphs, .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px }
+.panel {
+  border: 1px solid var(--rule); border-top: 4px solid var(--ink); border-radius: 6px;
+  background: #fffefa; padding: 18px clamp(12px, 1.55vw, 24px) 20px;
+}
+.proposed { border-top-color: var(--teal) }
+.panel h2 { font-size: 32px; padding-bottom: 13px; border-bottom: 1px solid var(--rule) }
+.panel h2 span { font-size: .71em; letter-spacing: -.02em; color: var(--muted) }
+.proposed h2 { color: var(--teal) }
+.columns-head { margin: 15px 2px 6px; color: var(--muted) }
+.panel svg { width: 100%; display: block; overflow: visible }
+.panel text {
+  dominant-baseline: central; font-size: 14px; fill: var(--ink); letter-spacing: -.2px;
+  font-weight: 630; user-select: none;
+}
+.panel .numeral, .edge text { text-anchor: middle }
+.panel .numeral { font: 16px var(--serif); fill: var(--teal) }
+.node rect { fill: #eaf0e5; stroke: #bbceb8 }
+.proposed .node rect { fill: #e4f1ee; stroke: #adcfc7 }
+.edge { color: var(--teal) }
+.edge path { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linejoin: round }
+.edge text { fill: currentColor; font: 13px var(--mono); stroke: #fffefa; stroke-width: 9px; paint-order: stroke }
+.edge.review { color: #8a5506 }
+.review path { stroke: var(--amber); stroke-width: 1.8 }
+.review text, .reference text { font: 650 13.5px "Avenir Next", system-ui, sans-serif }
+.reference path { stroke-dasharray: 4 3 }
+.target rect { fill: #e4efea }
+.review .target rect { fill: #f9ebce }
+.target text { stroke: none; font: 13px var(--serif) }
+.panel .routes-label { fill: var(--muted); font-size: 11.5px; letter-spacing: 1.4px }
+.panel .route rect { fill: #fffefa; stroke: var(--rule) }
+.panel .calls { font: 12px var(--serif); fill: var(--muted) }
+.panel .arrow { font-size: 16px; fill: var(--teal) }
+.dim { opacity: .24 }
+.edge.dim .target { opacity: 1 }
+.edge.active path { stroke-width: 2.3 }
+.edge.active > text { font-weight: 750 }
+.panel a { cursor: pointer }
+.panel a:hover, .edge:has(:hover), .panel a:focus-visible { opacity: 1 }
+.panel a:is(:hover,:focus-visible,[aria-current="true"]) rect { fill: var(--ink); stroke: var(--ink) }
+.panel a:is(:hover,:focus-visible,[aria-current="true"]) text { fill: white }
+.notes { padding: 18px 0; font-size: 15px; color: var(--muted) }
+.notes b { color: var(--ink) }
+.guide { border-top: 1px solid var(--rule); padding: 15px 0 22px; font-size: 15px }
+summary { cursor: pointer; color: var(--teal); font-weight: 650 }
+.guide p { margin: 10px 0; max-width: 92ch }
+#reader { border-top: 1px solid var(--ink); padding-top: 25px; outline: none }
+#reports { margin: 18px 0 24px; gap: 8px }
+#reports a { border-radius: 5px; padding: 8px 12px }
+.file { gap: 8px 18px; padding: 12px 19px; background: var(--wash); border-radius: 6px 6px 0 0 }
+.file a { font-size: 14px; color: var(--teal) }
+#path { font: 13px/1.5 var(--mono); overflow-wrap: anywhere }
+article {
+  border: 1px solid #d4ded4; border-top: 0; background: #fffefa; border-radius: 0 0 6px 6px;
+  padding: clamp(24px, 4vw, 58px); font-size: 17px; line-height: 1.65; overflow-wrap: anywhere;
+}
+article > :first-child { margin-top: 0 }
+article :is(p,ul,ol,blockquote) { margin: .85em 0; max-width: 84ch }
+article h1 { font-size: clamp(35px, 3.6vw, 51px); margin-bottom: .48em }
+article h2 { margin: 1.15em 0 .5em; font-size: 32px }
+article h3 { margin: 1.1em 0 .45em; font-size: 25px }
+article :is(h1,h2,h3,h4) { scroll-margin: 20px }
+article li > p, article li > :is(ul,ol) { margin: .2em 0 }
+article :is(ol,ul) { padding-left: 1.45em }
+article li::marker { color: var(--teal) }
+article blockquote { border-left: 3px solid var(--teal); padding-left: 1em }
+article details { border-block: 1px solid var(--rule); padding: 12px 0; margin: 24px 0 }
+article p:has(img) { max-width: none; margin: 23px 0 }
+article img { width: 100%; max-width: 1000px; display: block }
+article img[src$=".prompt.svg"] { max-width: 920px; cursor: zoom-in }
+article code, article pre { font: .88em/1.55 var(--mono); background: #ecf1e9 }
+article code { padding: .12em .3em; border-radius: 3px }
+article pre { padding: 18px; overflow: auto }
+article pre code { font-size: inherit; padding: 0 }
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 5px; margin: 22px 0 }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.55; overflow-wrap: normal }
+table:has(th:nth-child(3)) { min-width: 46em }
+table:has(th:nth-child(4)) { min-width: 60em }
+th, td { min-width: 9em; padding: 13px 15px; vertical-align: top; text-align: left; border: 1px solid #d5dfd5 }
+th { background: var(--ink); color: white; font-weight: 600; border-color: #45615b }
+th a { color: white }
+th code { background: transparent }
+td:first-child { color: var(--ink); font-weight: 600 }
+td code:only-child { white-space: nowrap }
+tbody tr:nth-child(even) { background: #f4f6f0 }
+.right { text-align: right }
+.center { text-align: center }
+.archive { border: 1px solid #d7d8c1; border-left: 4px solid #789167; padding: clamp(12px, 2vw, 30px); background: #f7f5e9 }
+.archive pre { color: #344935; margin: 0; background: transparent; padding: 0; white-space: pre-wrap; font: 16px/1.6 var(--serif) }
+.archive span { scroll-margin-top: 32px }
+.archive span:target { background: #f9e2aa }
+.archive .columns { white-space: pre; font: 13px/1.65 var(--mono) }
+footer { padding: 24px 0 40px }
+@media (max-width: 1020px) {
+  #graphs, .notes { gap: 14px }
+  .wrap { width: 94% }
+  .panel h2 { font-size: 28px }
+}
+@media (max-width: 900px) {
+  .wrap { width: min(92%, 650px) }
+  #graphs, .notes { grid-template-columns: 1fr }
+  header { padding: 16px 0; gap: 14px }
+  .wordmark { font-size: 26px }
+  .wordmark svg { width: 36px }
+  .panel { padding: 16px }
+  .intro { gap: 10px; margin-top: 24px }
+  article { padding: 24px; font-size: 16px }
+}
+@media (max-width: 520px) {
+  .intro { display: block }
+  .intro .action { display: inline-block; margin: 10px 0 0 }
+  h1 { font-size: 10.2vw }
+  .eyebrow { font-size: 10px }
+  .lead { font-size: 15px }
+  nav a, button, #reports a { font-size: 13px; padding: 6px 10px }
+  header nav a { padding: 0 }
+  .panel { padding: 12px 7px }
+  .panel h2 { font-size: 25px }
+  .columns-head { font-size: 10px }
+  .panel .section text { font-size: 13px }
+  .edge > text { font-size: 12px }
+  .reader-head { gap: 8px }
+  .reader-head h2 { font-size: 27px }
+  article { padding: 18px 13px }
+  .file { padding: 10px 13px }
+  .archive pre { font-size: 15px }
+  .archive .columns { font-size: 12px }
+  article h2 { font-size: 27px }
+  .table-scroll::before, .columns::before {
+    content: "Scroll sideways to read the table →";
+    display: block; width: fit-content; padding: 6px 10px;
+    color: var(--teal); font: 600 12px/1.5 system-ui, sans-serif;
+  }
+  table { min-width: 36em }
+  .key { font-size: 12px; column-gap: 12px }
+}

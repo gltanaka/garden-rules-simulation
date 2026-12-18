@@ -299,7 +299,7 @@ function inspect(id) {
     <p>Proposal III lists 185 plots at 1213 Newall Rd. and hours from sunrise to 30 minutes after sunset. Local mapping also uses Newell Road.</p>
     <p>${state.satellite ? 'Aerial imagery © County of Santa Clara, Eagle View-Pictometry International Corp. · OrthoImagery2026. Site reference © OpenStreetMap contributors.' : 'The model uses a procedural park surround.'}</p>
     <h3>Reading the findings</h3>
-    <p>Prompt Space hosted runs · December 17, 2026 · PDD 0.2.4. Seven of eight final Stories passed, with 105 of 107 checks. The comparison comes from comparison/results.md and comparison/fixed-facts.json. Clause excerpts come from the adopted and proposed prompts.</p>
+    <p>Prompt Space hosted runs · December 17, 2026 · PDD 0.2.4. Seven of eight final Stories passed, with 105 of 107 checks. See the <a href="../prompts/?doc=comparison/results.md">initial comparison</a> and <a href="../../comparison/fixed-facts.json">fixed facts</a>. Clause excerpts come from the adopted and proposed prompts.</p>
     <p>The matched fixtures all use the ID A1. Here A1–A4 represent the four height cases. A5 and A6 illustrate clauses without hosted verdicts. Registration and workday findings are separate from the displayed structures.</p>
     <p>Green marks only the displayed limit. Blue marks an undetermined overall finding. Amber marks an approval conflict for review. Red marks a violation or prohibited feature. Gray identifies an existing fence subject to conditions.</p>
     ${eventLinks()}

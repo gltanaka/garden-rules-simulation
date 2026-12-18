@@ -67,7 +67,7 @@ footer a{white-space:nowrap}
 }
 @media(max-width:800px){
  .wrap{width:min(89%,640px)}header{min-height:75px}.wordmark{font-size:27px}
- .mark{height:38px;width:38px}nav a:not(:last-child){display:none}
+ .mark{height:38px;width:38px}nav a:not([href="./prompts/"]):not(:last-child){display:none}
  .hero{display:flex;flex-direction:column;gap:30px;align-items:stretch}
  .hero img{aspect-ratio:16/10}h1{font-size:clamp(41px,9.45vw,62px)}
  .intro p{max-width:55ch}.actions{gap:15px 21px;margin-top:23px}
@@ -76,7 +76,7 @@ footer a{white-space:nowrap}
  .links{flex-direction:row;align-items:center;flex-wrap:wrap}.links>a:first-child{white-space:nowrap}footer{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:440px){
- .wordmark{font-size:24px;gap:8px}nav{font-size:14px}header{gap:10px}
+ .wordmark{font-size:24px;gap:8px}nav{font-size:14px}header{gap:10px;flex-wrap:wrap;padding:12px 0}nav{gap:12px}
  .eyebrow{font-size:10.5px;letter-spacing:.11em}.primary{font-size:15px;gap:9px}
  .secondary{font-size:14px}.actions{gap:12px}.links{gap:12px}.sub{width:100%}
  figcaption{flex-wrap:wrap;gap:2px 10px}h1{font-size:10.2vw}
@@ -95,7 +95,7 @@ footer a{white-space:nowrap}
     </svg>Garden Rules
   </a>
   <nav aria-label="Garden research">
-    <a href="./simcity/">Simulator</a><a href="./web/">3D viewer</a><a href="#sources">Sources</a>
+    <a href="./simcity/">Simulator</a><a href="./web/">3D viewer</a><a href="./prompts/">Prompts</a><a href="#sources">Sources</a>
     <a href="https://github.com/gltanaka/garden-rules-simulation">GitHub<svg class="out" aria-hidden="true"><use href="#external"/></svg></a>
   </nav>
 </header>
@@ -129,11 +129,11 @@ footer a{white-space:nowrap}
       <div class="links"><a href="./renders/hero-before-after-board.png">View board</a><div class="sub"><a href="./renders/elevation-height-comparison.png">Elevations</a><a href="./renders/plot-rules-matrix-plate.png">Plot plans</a><a href="./renders/3d-overview-before-after.png">3D pair</a></div></div>
     </article>
     <article id="sources">
-      <a class="preview" href="https://github.com/gltanaka/garden-rules-simulation/blob/main/comparison/results.md"><img src="./simcity-renders/sources.webp" width="820" height="400" alt="Rinconada aerial detail. Read the hosted comparison results on GitHub."></a>
+      <a class="preview" href="./prompts/?doc=comparison/simcity-kernel-evidence.md"><img src="./simcity-renders/sources.webp" width="820" height="400" alt="Rinconada aerial detail. Read the hosted evidence."></a>
       <h2>Receipts &amp; sources</h2>
       <p>Trace each matched case to its Prompt Space receipt. Check the site evidence and PDD interface diagrams.</p>
-      <div class="links"><a href="https://github.com/gltanaka/garden-rules-simulation/blob/main/comparison/results.md">Read results<svg class="out" aria-hidden="true"><use href="#external"/></svg></a>
-        <div class="sub"><a href="https://github.com/gltanaka/garden-rules-simulation/blob/main/visualization/site-reference/site-grounding.md">Site notes</a><a href="https://github.com/gltanaka/garden-rules-simulation/tree/main/.pdd/cards/adopted/prompts">Adopted cards</a><a href="https://github.com/gltanaka/garden-rules-simulation/tree/main/.pdd/cards/proposed/prompts">Draft cards</a></div>
+      <div class="links"><a href="./prompts/?doc=comparison/simcity-kernel-evidence.md">Hosted evidence →</a>
+        <div class="sub"><a href="./prompts/">Prompts &amp; graph</a><a href="./prompts/?doc=visualization/site-reference/site-grounding.md">Site notes</a><a href="https://github.com/gltanaka/garden-rules-simulation">GitHub<svg class="out" aria-hidden="true"><use href="#external"/></svg></a></div>
       </div>
     </article>
   </section>

@@ -7,6 +7,7 @@ import { createCharts, dateAt, indicatorsTable } from './charts.mjs';
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const paths = {
+  graph: 'M9 3h6v5H9zM2 16h7v5H2zM15 16h7v5h-7zM12 8v4M5 16v-4h14v4',
   cube: 'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10',
   document: 'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5',
   info: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.3',
@@ -243,13 +244,24 @@ function inspect(index) {
 }
 const escapeText = (text) =>
   String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const clausePrompts = {
+  V: 'fees.prompt.md#v-a-4',
+  VI: 'plot-responsibility.prompt.md#vi-c',
+  VIII: 'gardener-expectations.prompt.md#viii-6',
+  IX: 'notices.prompt.md',
+};
 function settings(draft = structuredClone(config)) {
   const { assumptions: a, mode } = draft;
   const policies = kernel.data.ambiguities
     .map(({ id, clauses }) => {
       const [name, hard, soft] = switches[id];
       const ref = escapeText(clauses.join(' · '));
-      return `<label class="switch"><b>${name}</b><small>${ref}</small><select data-rule="${id}">${options({ strict: hard, clarified: soft, mixed: 'Mixed decisions', review: 'Hold for review' })}</select></label>`;
+      const sections = [...new Set(clauses.map((clause) => clause.split('.')[0]))];
+      const links = sections.map((section, index) => {
+        const anchor = section === 'IX' ? (clauses.includes('IX.8') ? '#ix-8' : '#verbatim-city-text') : '';
+        return `<a href="../prompts/?doc=proposed/prompts/${clausePrompts[section]}${anchor}" target="_blank" rel="noopener">${index ? 'Notices' : 'Read clause'} ↗</a>`;
+      });
+      return `<div class="switch"><label for="${id}"><b>${name}</b></label><small>${ref}</small><select id="${id}" data-rule="${id}">${options({ strict: hard, clarified: soft, mixed: 'Mixed decisions', review: 'Hold for review' })}</select><small>${links.join(' · ')}</small></div>`;
     })
     .join('');
   const sliders = Object.entries(groups)
@@ -325,7 +337,7 @@ function notes() {
          .join('<br>')}</details>`,
    )
    .join('')}
- <h3>Sources</h3><p><a href="../../comparison/results.md">Hosted comparison</a> · <a href="../site-reference/site-grounding.md">Site reference</a> · <a href="../web/">3D inspector</a></p>
+ <h3>Sources</h3><p><a href="../prompts/?doc=comparison/simcity-kernel-evidence.md">Hosted 12-receipt evidence</a> · <a href="../prompts/?doc=comparison/results.md">Initial comparison results</a> · <a href="../prompts/?doc=visualization/site-reference/site-grounding.md">Site &amp; aerial grounding</a> · <a href="../prompts/">Before &amp; after prompt graph</a> · <a href="../simcity-renders/figures.html">Annual tables</a> · <a href="../web/">3D inspector</a></p>
  <p>OrthoImagery2026 © County of Santa Clara, Eagle View-Pictometry International Corp. Site origin © OpenStreetMap contributors.</p>`,
   );
 }

@@ -5,6 +5,7 @@ Prompt Space research comparing Palo Alto's existing community garden guidelines
 ## Live interactive hub (GitHub Pages)
 
 - **Garden Rules Hub:** https://gltanaka.github.io/garden-rules-simulation/
+- **[Prompts & graph](https://gltanaka.github.io/garden-rules-simulation/visualization/prompts/)** — compare section connections, open prompt diagrams and read the evidence.
 - **185-Plot Rinconada SimCity Monte Carlo Simulator:** https://gltanaka.github.io/garden-rules-simulation/visualization/simcity/
 - **Interactive 3D Plot Viewer:** https://gltanaka.github.io/garden-rules-simulation/visualization/web/ ([satellite drape](https://gltanaka.github.io/garden-rules-simulation/visualization/web/?satellite=1))
 
@@ -20,7 +21,7 @@ Prompt Space research comparing Palo Alto's existing community garden guidelines
 [![Aerial and paired 3D overview of the adopted and proposed garden guidelines](visualization/renders/hero-before-after-board.png)](visualization/renders/hero-before-after-board.png)
 
 - **Comparison plates & 3D renders:** [visualization/renders/](visualization/renders/README.md) — [height elevations](visualization/renders/elevation-height-comparison.png), [plot access & upkeep plans](visualization/renders/plot-rules-matrix-plate.png), [3D overview](visualization/renders/3d-overview-before-after.png), [6 ft wood](visualization/renders/3d-case1-6ft-wood-before-after.png), [6 ft PVC](visualization/renders/3d-case4-6ft-pvc-before-after.png), [fence & compost](visualization/renders/3d-case5-fence-compost-before-after.png), and [eye-level shared pathway](visualization/renders/3d-eyelevel-pathway-before-after.png).
-- **Interactive 3D WebGL viewer:** [visualization/web/](visualization/web/README.md) — offline Three.js before/after viewer with synced orbit camera, split-wipe slider, 3 ft / 5 ft / 7 ft height planes, and hosted receipt inspector (`python3 -m http.server 8000 --bind 127.0.0.1 --directory visualization`).
+- **Interactive 3D WebGL viewer:** [visualization/web/](visualization/web/README.md) — offline Three.js before/after viewer with synced orbit camera, split-wipe slider, 3 ft / 5 ft / 7 ft height planes, and hosted receipt inspector (`python3 -m http.server 8000 --bind 127.0.0.1`).
 - **Site & aerial grounding:** [visualization/site-reference/site-grounding.md](visualization/site-reference/site-grounding.md) — Rinconada Community Garden (1213 Newell Rd / Newall Rd) winter 2025–26 Santa Clara County 3-inch aerial imagery (County of Santa Clara, Eagle View-Pictometry International Corp.) and City garden photo references.
 
 ## Prompt interface diagrams
@@ -46,3 +47,7 @@ The December 17, 2026 hosted runs passed **11 of 12 test-backed Stories and 184 
 Passing checks verify the scenario and call trace, not the correctness of the guideline as law or full coverage of the proposal. In the proposal, a timely workday payment may trigger plot loss under a literal reading, and written approval does not clearly resolve the five-foot limit for a taller wooden trellis. Treat these as findings for human review.
 
 Adopted text fidelity was checked against the indexed PDF text. The repository includes the [extraction notes](adopted/sources/README.md).
+
+## License
+
+The [MIT License](LICENSE) covers the original code, scripts, visualizations, tests and prompt wrappers. Verbatim [City guidelines](#sources), [Three.js](visualization/web/vendor/LICENSE) and [County aerial imagery](visualization/site-reference/site-grounding.md) retain their original attribution and terms.
