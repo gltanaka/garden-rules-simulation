@@ -6,7 +6,7 @@ From the repository root, start a static HTTP server and open [the simulator](ht
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-There is no compilation, CDN, login or live interpreter call. Use a web server that serves `.mjs` as JavaScript. The simulator also works when only this directory is served locally. The optional aerial, 3D viewer and local source links require the sibling folders. Following a hosted receipt requires network access.
+There is no compilation, CDN, login or live interpreter call. Use a web server that serves `.mjs` as JavaScript. The simulator also works when only this directory is served locally. Serve the full repository for the optional aerial, 3D viewer, prompt reader and local source links. Following a hosted receipt requires network access.
 
 ## Explore
 
@@ -27,11 +27,11 @@ There is no compilation, CDN, login or live interpreter call. Use a web server t
 
 ## Evidence and interpretation
 
-[The v1 kernel](../../comparison/simcity-kernel.json) contains 12 hosted Story receipts, eight rule transitions, four ambiguities and editable model inputs. `kernel-loader.mjs` validates the fetched JSON and extracts the parameters. If the file is absent or incompatible it uses `kernel-snapshot.mjs`. The **Model notes** panel reports which source was used. See the [kernel evidence](../../comparison/simcity-kernel-evidence.md) and [comparison](../../comparison/results.md).
+[The v1 kernel](../../comparison/simcity-kernel.json) contains 12 hosted Story receipts, eight rule transitions, four ambiguities and editable model inputs. `kernel-loader.mjs` validates the fetched JSON and extracts the parameters. If the file is absent or incompatible it uses `kernel-snapshot.mjs`. The **Model notes** panel reports which source was used. See the [kernel evidence](https://gltanaka.github.io/garden-rules-simulation/visualization/prompts/?doc=comparison/simcity-kernel-evidence.md) and [comparison](https://gltanaka.github.io/garden-rules-simulation/visualization/prompts/?doc=comparison/results.md).
 
 The model assumes level pathway grade for threshold comparisons. The hosted cases leave facts such as wood treatment and approver identity unresolved. Simulated households, enforcement frequencies and projected outcomes are illustrative. No legal advice or City endorsement.
 
-The synthetic 185-plot layout follows the garden's visible taper and western cross aisle, using the draft plot count. It cannot identify actual licenses or residents. [Site reference](../site-reference/site-grounding.md). Optional 832 ft aerial overview © County of Santa Clara, Eagle View-Pictometry International Corp. Site origin © OpenStreetMap contributors.
+The synthetic 185-plot layout follows the garden's visible taper and western cross aisle, using the draft plot count. It cannot identify actual licenses or residents. [Site reference](https://gltanaka.github.io/garden-rules-simulation/visualization/prompts/?doc=visualization/site-reference/site-grounding.md). Optional 832 ft aerial overview © County of Santa Clara, Eagle View-Pictometry International Corp. Site origin © OpenStreetMap contributors.
 
 ## Computation
 

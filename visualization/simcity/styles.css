@@ -712,7 +712,7 @@ dialog::backdrop {
   align-items: center;
 }
 .switch select {
-  grid-area: 1/2/3/3;
+  grid-area: 1/2/4/3;
 }
 .slider {
   display: block;
@@ -879,6 +879,11 @@ dialog::backdrop {
   #years button:nth-child(even) {
     visibility: hidden;
   }
+}
+@media (min-width: 761px) and (max-width: 1020px) {
+  nav a, nav button { padding: 0 6px; }
+  nav i { display: none; }
+  .brand h1 { font-size: 21px; }
 }
 @media (max-width: 760px) {
   .wrap {
